@@ -13,20 +13,19 @@ window.DATA = {
   "notes": [
    "TPEX.volume 由 raw/TPEX_new_*.json 的「成交張數」欄補入（1 張 = 1,000 股）"
   ],
-  "updatedAt": "2026-12-20T22:08:50+0800",
+  "updatedAt": "2026-12-20T22:15:15+0800",
   "lastRun": {
-   "at": "2026-12-20T22:08:50+0800",
-   "errors": [
-    "TPEX 開高低：連線失敗：HTTP Error 525: <none>"
-   ],
+   "at": "2026-12-20T22:15:15+0800",
+   "errors": [],
    "notes": [
     "STOCK_DAY_ALL 1405 筆",
     "MI_INDEX 270 筆",
     "BWIBBU_ALL 1091 筆",
-    "t187ap04_L 2 筆"
+    "t187ap04_L 2 筆",
+    "開高低 加權 233/233 天、櫃買 233/233 天"
    ]
   },
-  "version": "380ba539199f"
+  "version": "f895a5be26cd"
  },
  "STOCK_DAY_ALL": [
   {
@@ -31820,7 +31819,11 @@ window.DATA = {
    "volume": 1157414,
    "volumeUnit": "成交張數",
    "turnover": 161876942,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 276.64,
+   "high": 278.8,
+   "low": 276.64,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-01"
   },
   {
    "date": "2026-01-05",
@@ -31828,7 +31831,11 @@ window.DATA = {
    "volume": 1201896,
    "volumeUnit": "成交張數",
    "turnover": 169179209,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 278.74,
+   "high": 281.0,
+   "low": 275.44,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-01"
   },
   {
    "date": "2026-01-06",
@@ -31836,7 +31843,11 @@ window.DATA = {
    "volume": 1101782,
    "volumeUnit": "成交張數",
    "turnover": 157227219,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 276.03,
+   "high": 279.79,
+   "low": 276.03,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-01"
   },
   {
    "date": "2026-01-07",
@@ -31844,7 +31855,11 @@ window.DATA = {
    "volume": 1069858,
    "volumeUnit": "成交張數",
    "turnover": 149919776,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 279.3,
+   "high": 282.81,
+   "low": 279.3,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-01"
   },
   {
    "date": "2026-01-08",
@@ -31852,7 +31867,11 @@ window.DATA = {
    "volume": 1205142,
    "volumeUnit": "成交張數",
    "turnover": 155179871,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 281.65,
+   "high": 283.91,
+   "low": 279.91,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-01"
   },
   {
    "date": "2026-01-09",
@@ -31860,7 +31879,11 @@ window.DATA = {
    "volume": 1191912,
    "volumeUnit": "成交張數",
    "turnover": 149326555,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 280.54,
+   "high": 280.85,
+   "low": 275.67,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-01"
   },
   {
    "date": "2026-01-12",
@@ -31868,7 +31891,11 @@ window.DATA = {
    "volume": 1225174,
    "volumeUnit": "成交張數",
    "turnover": 154756432,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 280.9,
+   "high": 286.57,
+   "low": 280.9,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-01"
   },
   {
    "date": "2026-01-13",
@@ -31876,7 +31903,11 @@ window.DATA = {
    "volume": 1314661,
    "volumeUnit": "成交張數",
    "turnover": 167376571,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 286.9,
+   "high": 288.94,
+   "low": 282.51,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-01"
   },
   {
    "date": "2026-01-14",
@@ -31884,7 +31915,11 @@ window.DATA = {
    "volume": 1346472,
    "volumeUnit": "成交張數",
    "turnover": 158846188,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 286.15,
+   "high": 291.06,
+   "low": 286.15,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-01"
   },
   {
    "date": "2026-01-15",
@@ -31892,7 +31927,11 @@ window.DATA = {
    "volume": 1451910,
    "volumeUnit": "成交張數",
    "turnover": 151096653,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 290.75,
+   "high": 291.67,
+   "low": 289.62,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-01"
   },
   {
    "date": "2026-01-16",
@@ -31900,7 +31939,11 @@ window.DATA = {
    "volume": 1445491,
    "volumeUnit": "成交張數",
    "turnover": 167903876,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 292.16,
+   "high": 294.77,
+   "low": 291.41,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-01"
   },
   {
    "date": "2026-01-19",
@@ -31908,7 +31951,11 @@ window.DATA = {
    "volume": 1335993,
    "volumeUnit": "成交張數",
    "turnover": 153384761,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 293.34,
+   "high": 295.6,
+   "low": 293.34,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-01"
   },
   {
    "date": "2026-01-20",
@@ -31916,7 +31963,11 @@ window.DATA = {
    "volume": 1605444,
    "volumeUnit": "成交張數",
    "turnover": 185479338,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 294.48,
+   "high": 298.02,
+   "low": 292.89,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-01"
   },
   {
    "date": "2026-01-21",
@@ -31924,7 +31975,11 @@ window.DATA = {
    "volume": 1584807,
    "volumeUnit": "成交張數",
    "turnover": 226528943,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 297.28,
+   "high": 299.18,
+   "low": 292.5,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-01"
   },
   {
    "date": "2026-01-22",
@@ -31932,7 +31987,11 @@ window.DATA = {
    "volume": 1512478,
    "volumeUnit": "成交張數",
    "turnover": 202614414,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 294.73,
+   "high": 300.7,
+   "low": 294.73,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-01"
   },
   {
    "date": "2026-01-23",
@@ -31940,7 +31999,11 @@ window.DATA = {
    "volume": 1336793,
    "volumeUnit": "成交張數",
    "turnover": 174920855,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 298.73,
+   "high": 301.16,
+   "low": 297.23,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-01"
   },
   {
    "date": "2026-01-26",
@@ -31948,7 +32011,11 @@ window.DATA = {
    "volume": 1120591,
    "volumeUnit": "成交張數",
    "turnover": 154933363,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 299.88,
+   "high": 302.76,
+   "low": 299.88,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-01"
   },
   {
    "date": "2026-01-27",
@@ -31956,7 +32023,11 @@ window.DATA = {
    "volume": 1282498,
    "volumeUnit": "成交張數",
    "turnover": 188428480,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 303.55,
+   "high": 306.09,
+   "low": 303.55,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-01"
   },
   {
    "date": "2026-01-28",
@@ -31964,7 +32035,11 @@ window.DATA = {
    "volume": 1402492,
    "volumeUnit": "成交張數",
    "turnover": 223688615,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 306.45,
+   "high": 310.12,
+   "low": 306.45,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-01"
   },
   {
    "date": "2026-01-29",
@@ -31972,7 +32047,11 @@ window.DATA = {
    "volume": 1379544,
    "volumeUnit": "成交張數",
    "turnover": 222926333,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 309.23,
+   "high": 311.68,
+   "low": 304.24,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-01"
   },
   {
    "date": "2026-01-30",
@@ -31980,7 +32059,11 @@ window.DATA = {
    "volume": 1090279,
    "volumeUnit": "成交張數",
    "turnover": 175830544,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 305.23,
+   "high": 305.42,
+   "low": 299.29,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-01"
   },
   {
    "date": "2026-02-02",
@@ -31988,7 +32071,11 @@ window.DATA = {
    "volume": 913909,
    "volumeUnit": "成交張數",
    "turnover": 148013681,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 299.68,
+   "high": 299.68,
+   "low": 292.44,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-02"
   },
   {
    "date": "2026-02-03",
@@ -31996,7 +32083,11 @@ window.DATA = {
    "volume": 968670,
    "volumeUnit": "成交張數",
    "turnover": 182295470,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 295.49,
+   "high": 301.35,
+   "low": 294.13,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-02"
   },
   {
    "date": "2026-02-04",
@@ -32004,7 +32095,11 @@ window.DATA = {
    "volume": 861280,
    "volumeUnit": "成交張數",
    "turnover": 143231372,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 298.07,
+   "high": 301.52,
+   "low": 296.57,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-02"
   },
   {
    "date": "2026-02-05",
@@ -32012,7 +32107,11 @@ window.DATA = {
    "volume": 1019546,
    "volumeUnit": "成交張數",
    "turnover": 156200399,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 301.07,
+   "high": 302.62,
+   "low": 296.01,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-02"
   },
   {
    "date": "2026-02-06",
@@ -32020,7 +32119,11 @@ window.DATA = {
    "volume": 929185,
    "volumeUnit": "成交張數",
    "turnover": 162069673,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 295.93,
+   "high": 295.93,
+   "low": 285.03,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-02"
   },
   {
    "date": "2026-02-09",
@@ -32028,7 +32131,11 @@ window.DATA = {
    "volume": 862705,
    "volumeUnit": "成交張數",
    "turnover": 145623755,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 291.94,
+   "high": 299.13,
+   "low": 291.94,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-02"
   },
   {
    "date": "2026-02-10",
@@ -32036,7 +32143,11 @@ window.DATA = {
    "volume": 848581,
    "volumeUnit": "成交張數",
    "turnover": 145469747,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 297.06,
+   "high": 299.47,
+   "low": 295.55,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-02"
   },
   {
    "date": "2026-02-11",
@@ -32044,7 +32155,11 @@ window.DATA = {
    "volume": 770568,
    "volumeUnit": "成交張數",
    "turnover": 121757886,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 296.48,
+   "high": 298.0,
+   "low": 295.64,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-02"
   },
   {
    "date": "2026-02-23",
@@ -32052,7 +32167,11 @@ window.DATA = {
    "volume": 962927,
    "volumeUnit": "成交張數",
    "turnover": 158133877,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 298.47,
+   "high": 305.07,
+   "low": 298.47,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-02"
   },
   {
    "date": "2026-02-24",
@@ -32060,7 +32179,11 @@ window.DATA = {
    "volume": 1054579,
    "volumeUnit": "成交張數",
    "turnover": 170852840,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 303.96,
+   "high": 311.51,
+   "low": 303.96,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-02"
   },
   {
    "date": "2026-02-25",
@@ -32068,7 +32191,11 @@ window.DATA = {
    "volume": 1163003,
    "volumeUnit": "成交張數",
    "turnover": 207567039,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 311.76,
+   "high": 313.77,
+   "low": 310.6,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-02"
   },
   {
    "date": "2026-02-26",
@@ -32076,7 +32203,11 @@ window.DATA = {
    "volume": 1151881,
    "volumeUnit": "成交張數",
    "turnover": 214370356,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 313.34,
+   "high": 318.32,
+   "low": 313.34,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-02"
   },
   {
    "date": "2026-03-02",
@@ -32084,7 +32215,11 @@ window.DATA = {
    "volume": 1093422,
    "volumeUnit": "成交張數",
    "turnover": 174677693,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 315.17,
+   "high": 317.85,
+   "low": 308.46,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-03"
   },
   {
    "date": "2026-03-03",
@@ -32092,7 +32227,11 @@ window.DATA = {
    "volume": 1307402,
    "volumeUnit": "成交張數",
    "turnover": 208505139,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 316.39,
+   "high": 321.09,
+   "low": 308.49,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-03"
   },
   {
    "date": "2026-03-04",
@@ -32100,7 +32239,11 @@ window.DATA = {
    "volume": 1102622,
    "volumeUnit": "成交張數",
    "turnover": 175190596,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 307.83,
+   "high": 307.83,
+   "low": 292.5,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-03"
   },
   {
    "date": "2026-03-05",
@@ -32108,7 +32251,11 @@ window.DATA = {
    "volume": 965756,
    "volumeUnit": "成交張數",
    "turnover": 159378591,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 295.61,
+   "high": 308.45,
+   "low": 295.61,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-03"
   },
   {
    "date": "2026-03-06",
@@ -32116,7 +32263,11 @@ window.DATA = {
    "volume": 686193,
    "volumeUnit": "成交張數",
    "turnover": 133920515,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 304.36,
+   "high": 308.18,
+   "low": 302.14,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-03"
   },
   {
    "date": "2026-03-09",
@@ -32124,7 +32275,11 @@ window.DATA = {
    "volume": 773041,
    "volumeUnit": "成交張數",
    "turnover": 122978714,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 302.89,
+   "high": 302.89,
+   "low": 285.18,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-03"
   },
   {
    "date": "2026-03-10",
@@ -32132,7 +32287,11 @@ window.DATA = {
    "volume": 812182,
    "volumeUnit": "成交張數",
    "turnover": 145615688,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 290.63,
+   "high": 300.08,
+   "low": 290.63,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-03"
   },
   {
    "date": "2026-03-11",
@@ -32140,7 +32299,11 @@ window.DATA = {
    "volume": 868614,
    "volumeUnit": "成交張數",
    "turnover": 151068456,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 298.49,
+   "high": 312.16,
+   "low": 298.49,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-03"
   },
   {
    "date": "2026-03-12",
@@ -32148,7 +32311,11 @@ window.DATA = {
    "volume": 942214,
    "volumeUnit": "成交張數",
    "turnover": 164010614,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 311.7,
+   "high": 315.35,
+   "low": 309.7,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-03"
   },
   {
    "date": "2026-03-13",
@@ -32156,7 +32323,11 @@ window.DATA = {
    "volume": 879052,
    "volumeUnit": "成交張數",
    "turnover": 141838804,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 311.08,
+   "high": 313.62,
+   "low": 306.07,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-03"
   },
   {
    "date": "2026-03-16",
@@ -32164,7 +32335,11 @@ window.DATA = {
    "volume": 891254,
    "volumeUnit": "成交張數",
    "turnover": 155071202,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 313.54,
+   "high": 319.22,
+   "low": 313.54,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-03"
   },
   {
    "date": "2026-03-17",
@@ -32172,7 +32347,11 @@ window.DATA = {
    "volume": 1140362,
    "volumeUnit": "成交張數",
    "turnover": 190698775,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 318.02,
+   "high": 323.93,
+   "low": 318.02,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-03"
   },
   {
    "date": "2026-03-18",
@@ -32180,7 +32359,11 @@ window.DATA = {
    "volume": 1249552,
    "volumeUnit": "成交張數",
    "turnover": 185368474,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 322.46,
+   "high": 330.12,
+   "low": 322.46,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-03"
   },
   {
    "date": "2026-03-19",
@@ -32188,7 +32371,11 @@ window.DATA = {
    "volume": 1223438,
    "volumeUnit": "成交張數",
    "turnover": 209586926,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 329.18,
+   "high": 332.84,
+   "low": 326.54,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-03"
   },
   {
    "date": "2026-03-20",
@@ -32196,7 +32383,11 @@ window.DATA = {
    "volume": 1286033,
    "volumeUnit": "成交張數",
    "turnover": 254331350,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 330.3,
+   "high": 334.64,
+   "low": 325.61,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-03"
   },
   {
    "date": "2026-03-23",
@@ -32204,7 +32395,11 @@ window.DATA = {
    "volume": 1050675,
    "volumeUnit": "成交張數",
    "turnover": 180885871,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 326.69,
+   "high": 326.69,
+   "low": 316.71,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-03"
   },
   {
    "date": "2026-03-24",
@@ -32212,7 +32407,11 @@ window.DATA = {
    "volume": 1137252,
    "volumeUnit": "成交張數",
    "turnover": 211010392,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 318.16,
+   "high": 324.29,
+   "low": 310.18,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-03"
   },
   {
    "date": "2026-03-25",
@@ -32220,7 +32419,11 @@ window.DATA = {
    "volume": 896668,
    "volumeUnit": "成交張數",
    "turnover": 154779696,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 313.77,
+   "high": 325.32,
+   "low": 313.77,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-03"
   },
   {
    "date": "2026-03-26",
@@ -32228,7 +32431,11 @@ window.DATA = {
    "volume": 1150642,
    "volumeUnit": "成交張數",
    "turnover": 234742963,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 325.05,
+   "high": 330.67,
+   "low": 322.8,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-03"
   },
   {
    "date": "2026-03-27",
@@ -32236,7 +32443,11 @@ window.DATA = {
    "volume": 854620,
    "volumeUnit": "成交張數",
    "turnover": 185551416,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 322.38,
+   "high": 325.0,
+   "low": 316.28,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-03"
   },
   {
    "date": "2026-03-30",
@@ -32244,7 +32455,11 @@ window.DATA = {
    "volume": 873117,
    "volumeUnit": "成交張數",
    "turnover": 171436688,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 324.44,
+   "high": 324.44,
+   "low": 316.05,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-03"
   },
   {
    "date": "2026-03-31",
@@ -32252,7 +32467,11 @@ window.DATA = {
    "volume": 1014231,
    "volumeUnit": "成交張數",
    "turnover": 200993428,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 319.92,
+   "high": 319.92,
+   "low": 307.0,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-03"
   },
   {
    "date": "2026-04-01",
@@ -32260,7 +32479,11 @@ window.DATA = {
    "volume": 753759,
    "volumeUnit": "成交張數",
    "turnover": 147919030,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 309.5,
+   "high": 321.9,
+   "low": 309.5,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-04"
   },
   {
    "date": "2026-04-02",
@@ -32268,7 +32491,11 @@ window.DATA = {
    "volume": 831792,
    "volumeUnit": "成交張數",
    "turnover": 179853553,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 321.61,
+   "high": 327.12,
+   "low": 317.77,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-04"
   },
   {
    "date": "2026-04-07",
@@ -32276,7 +32503,11 @@ window.DATA = {
    "volume": 806265,
    "volumeUnit": "成交張數",
    "turnover": 167715379,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 318.81,
+   "high": 326.69,
+   "low": 318.81,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-04"
   },
   {
    "date": "2026-04-08",
@@ -32284,7 +32515,11 @@ window.DATA = {
    "volume": 982334,
    "volumeUnit": "成交張數",
    "turnover": 209607993,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 326.79,
+   "high": 341.2,
+   "low": 326.79,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-04"
   },
   {
    "date": "2026-04-09",
@@ -32292,7 +32527,11 @@ window.DATA = {
    "volume": 1308235,
    "volumeUnit": "成交張數",
    "turnover": 250323691,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 341.51,
+   "high": 345.83,
+   "low": 341.51,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-04"
   },
   {
    "date": "2026-04-10",
@@ -32300,7 +32539,11 @@ window.DATA = {
    "volume": 1305613,
    "volumeUnit": "成交張數",
    "turnover": 259760051,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 343.67,
+   "high": 349.83,
+   "low": 343.67,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-04"
   },
   {
    "date": "2026-04-13",
@@ -32308,7 +32551,11 @@ window.DATA = {
    "volume": 1281232,
    "volumeUnit": "成交張數",
    "turnover": 237849112,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 350.13,
+   "high": 353.74,
+   "low": 349.84,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-04"
   },
   {
    "date": "2026-04-14",
@@ -32316,7 +32563,11 @@ window.DATA = {
    "volume": 1363755,
    "volumeUnit": "成交張數",
    "turnover": 266319946,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 353.07,
+   "high": 359.65,
+   "low": 353.07,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-04"
   },
   {
    "date": "2026-04-15",
@@ -32324,7 +32575,11 @@ window.DATA = {
    "volume": 1385743,
    "volumeUnit": "成交張數",
    "turnover": 277795129,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 356.22,
+   "high": 361.99,
+   "low": 356.22,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-04"
   },
   {
    "date": "2026-04-16",
@@ -32332,7 +32587,11 @@ window.DATA = {
    "volume": 1399109,
    "volumeUnit": "成交張數",
    "turnover": 297828776,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 360.18,
+   "high": 366.27,
+   "low": 360.18,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-04"
   },
   {
    "date": "2026-04-17",
@@ -32340,7 +32599,11 @@ window.DATA = {
    "volume": 1442010,
    "volumeUnit": "成交張數",
    "turnover": 263037229,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 366.18,
+   "high": 374.75,
+   "low": 366.18,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-04"
   },
   {
    "date": "2026-04-20",
@@ -32348,7 +32611,11 @@ window.DATA = {
    "volume": 1662907,
    "volumeUnit": "成交張數",
    "turnover": 304485233,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 373.17,
+   "high": 385.17,
+   "low": 373.17,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-04"
   },
   {
    "date": "2026-04-21",
@@ -32356,7 +32623,11 @@ window.DATA = {
    "volume": 1548786,
    "volumeUnit": "成交張數",
    "turnover": 334958019,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 384.43,
+   "high": 392.28,
+   "low": 383.66,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-04"
   },
   {
    "date": "2026-04-22",
@@ -32364,7 +32635,11 @@ window.DATA = {
    "volume": 1544262,
    "volumeUnit": "成交張數",
    "turnover": 308494940,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 391.0,
+   "high": 397.99,
+   "low": 391.0,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-04"
   },
   {
    "date": "2026-04-23",
@@ -32372,7 +32647,11 @@ window.DATA = {
    "volume": 1929408,
    "volumeUnit": "成交張數",
    "turnover": 414853977,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 396.15,
+   "high": 404.55,
+   "low": 371.73,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-04"
   },
   {
    "date": "2026-04-24",
@@ -32380,7 +32659,11 @@ window.DATA = {
    "volume": 1363496,
    "volumeUnit": "成交張數",
    "turnover": 325694985,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 382.56,
+   "high": 391.09,
+   "low": 376.88,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-04"
   },
   {
    "date": "2026-04-27",
@@ -32388,7 +32671,11 @@ window.DATA = {
    "volume": 1191202,
    "volumeUnit": "成交張數",
    "turnover": 276938830,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 382.6,
+   "high": 388.04,
+   "low": 372.31,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-04"
   },
   {
    "date": "2026-04-28",
@@ -32396,7 +32683,11 @@ window.DATA = {
    "volume": 1111700,
    "volumeUnit": "成交張數",
    "turnover": 265708204,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 377.41,
+   "high": 382.38,
+   "low": 374.86,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-04"
   },
   {
    "date": "2026-04-29",
@@ -32404,7 +32695,11 @@ window.DATA = {
    "volume": 1037383,
    "volumeUnit": "成交張數",
    "turnover": 234403788,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 381.7,
+   "high": 383.64,
+   "low": 377.57,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-04"
   },
   {
    "date": "2026-04-30",
@@ -32412,7 +32707,11 @@ window.DATA = {
    "volume": 1201140,
    "volumeUnit": "成交張數",
    "turnover": 271449988,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 383.49,
+   "high": 390.16,
+   "low": 383.49,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-04"
   },
   {
    "date": "2026-05-04",
@@ -32420,7 +32719,11 @@ window.DATA = {
    "volume": 1199556,
    "volumeUnit": "成交張數",
    "turnover": 260126366,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 385.82,
+   "high": 398.43,
+   "low": 385.82,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-05"
   },
   {
    "date": "2026-05-05",
@@ -32428,7 +32731,11 @@ window.DATA = {
    "volume": 1351741,
    "volumeUnit": "成交張數",
    "turnover": 303156853,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 398.61,
+   "high": 407.44,
+   "low": 398.61,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-05"
   },
   {
    "date": "2026-05-06",
@@ -32436,7 +32743,11 @@ window.DATA = {
    "volume": 1868038,
    "volumeUnit": "成交張數",
    "turnover": 427449042,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 408.15,
+   "high": 416.46,
+   "low": 399.85,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-05"
   },
   {
    "date": "2026-05-07",
@@ -32444,7 +32755,11 @@ window.DATA = {
    "volume": 1547123,
    "volumeUnit": "成交張數",
    "turnover": 354431806,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 410.89,
+   "high": 417.86,
+   "low": 410.89,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-05"
   },
   {
    "date": "2026-05-08",
@@ -32452,7 +32767,11 @@ window.DATA = {
    "volume": 1845092,
    "volumeUnit": "成交張數",
    "turnover": 384750888,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 415.61,
+   "high": 420.38,
+   "low": 402.08,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-05"
   },
   {
    "date": "2026-05-11",
@@ -32460,7 +32779,11 @@ window.DATA = {
    "volume": 1555680,
    "volumeUnit": "成交張數",
    "turnover": 303659213,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 410.24,
+   "high": 422.14,
+   "low": 410.24,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-05"
   },
   {
    "date": "2026-05-12",
@@ -32468,7 +32791,11 @@ window.DATA = {
    "volume": 1494359,
    "volumeUnit": "成交張數",
    "turnover": 360248591,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 423.72,
+   "high": 430.05,
+   "low": 423.06,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-05"
   },
   {
    "date": "2026-05-13",
@@ -32476,7 +32803,11 @@ window.DATA = {
    "volume": 1236329,
    "volumeUnit": "成交張數",
    "turnover": 282187081,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 424.2,
+   "high": 424.2,
+   "low": 414.53,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-05"
   },
   {
    "date": "2026-05-14",
@@ -32484,7 +32815,11 @@ window.DATA = {
    "volume": 1489716,
    "volumeUnit": "成交張數",
    "turnover": 305740062,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 422.74,
+   "high": 431.74,
+   "low": 422.74,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-05"
   },
   {
    "date": "2026-05-15",
@@ -32492,7 +32827,11 @@ window.DATA = {
    "volume": 1536438,
    "volumeUnit": "成交張數",
    "turnover": 318660972,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 427.5,
+   "high": 430.26,
+   "low": 411.18,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-05"
   },
   {
    "date": "2026-05-18",
@@ -32500,7 +32839,11 @@ window.DATA = {
    "volume": 1162267,
    "volumeUnit": "成交張數",
    "turnover": 235621031,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 409.77,
+   "high": 409.98,
+   "low": 398.67,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-05"
   },
   {
    "date": "2026-05-19",
@@ -32508,7 +32851,11 @@ window.DATA = {
    "volume": 1264186,
    "volumeUnit": "成交張數",
    "turnover": 252472138,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 409.18,
+   "high": 409.74,
+   "low": 396.67,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-05"
   },
   {
    "date": "2026-05-20",
@@ -32516,7 +32863,11 @@ window.DATA = {
    "volume": 1274868,
    "volumeUnit": "成交張數",
    "turnover": 239011465,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 398.87,
+   "high": 403.54,
+   "low": 395.31,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-05"
   },
   {
    "date": "2026-05-21",
@@ -32524,7 +32875,11 @@ window.DATA = {
    "volume": 1285797,
    "volumeUnit": "成交張數",
    "turnover": 228915012,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 399.67,
+   "high": 411.91,
+   "low": 399.67,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-05"
   },
   {
    "date": "2026-05-22",
@@ -32532,7 +32887,11 @@ window.DATA = {
    "volume": 1416096,
    "volumeUnit": "成交張數",
    "turnover": 260539283,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 411.78,
+   "high": 423.25,
+   "low": 411.78,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-05"
   },
   {
    "date": "2026-05-25",
@@ -32540,7 +32899,11 @@ window.DATA = {
    "volume": 1527706,
    "volumeUnit": "成交張數",
    "turnover": 298890448,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 426.34,
+   "high": 437.27,
+   "low": 426.34,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-05"
   },
   {
    "date": "2026-05-26",
@@ -32548,7 +32911,11 @@ window.DATA = {
    "volume": 1528246,
    "volumeUnit": "成交張數",
    "turnover": 297599214,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 437.65,
+   "high": 443.26,
+   "low": 432.47,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-05"
   },
   {
    "date": "2026-05-27",
@@ -32556,7 +32923,11 @@ window.DATA = {
    "volume": 1876164,
    "volumeUnit": "成交張數",
    "turnover": 391179954,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 440.92,
+   "high": 449.38,
+   "low": 436.54,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-05"
   },
   {
    "date": "2026-05-28",
@@ -32564,7 +32935,11 @@ window.DATA = {
    "volume": 1809365,
    "volumeUnit": "成交張數",
    "turnover": 382056003,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 440.6,
+   "high": 447.3,
+   "low": 430.08,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-05"
   },
   {
    "date": "2026-05-29",
@@ -32572,7 +32947,11 @@ window.DATA = {
    "volume": 1566027,
    "volumeUnit": "成交張數",
    "turnover": 380354259,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 435.81,
+   "high": 446.86,
+   "low": 435.81,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-05"
   },
   {
    "date": "2026-06-01",
@@ -32580,7 +32959,11 @@ window.DATA = {
    "volume": 1615738,
    "volumeUnit": "成交張數",
    "turnover": 339380979,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 443.97,
+   "high": 451.09,
+   "low": 443.97,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-06"
   },
   {
    "date": "2026-06-02",
@@ -32588,7 +32971,11 @@ window.DATA = {
    "volume": 1720583,
    "volumeUnit": "成交張數",
    "turnover": 378403435,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 446.83,
+   "high": 449.47,
+   "low": 433.71,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-06"
   },
   {
    "date": "2026-06-03",
@@ -32596,7 +32983,11 @@ window.DATA = {
    "volume": 1517099,
    "volumeUnit": "成交張數",
    "turnover": 325651920,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 442.6,
+   "high": 450.18,
+   "low": 442.6,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-06"
   },
   {
    "date": "2026-06-04",
@@ -32604,7 +32995,11 @@ window.DATA = {
    "volume": 1426465,
    "volumeUnit": "成交張數",
    "turnover": 278293572,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 444.98,
+   "high": 445.62,
+   "low": 440.1,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-06"
   },
   {
    "date": "2026-06-05",
@@ -32612,7 +33007,11 @@ window.DATA = {
    "volume": 1592999,
    "volumeUnit": "成交張數",
    "turnover": 299833281,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 438.19,
+   "high": 438.19,
+   "low": 419.44,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-06"
   },
   {
    "date": "2026-06-08",
@@ -32620,7 +33019,11 @@ window.DATA = {
    "volume": 1221034,
    "volumeUnit": "成交張數",
    "turnover": 221807242,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 422.43,
+   "high": 422.43,
+   "low": 395.16,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-06"
   },
   {
    "date": "2026-06-09",
@@ -32628,7 +33031,11 @@ window.DATA = {
    "volume": 1395460,
    "volumeUnit": "成交張數",
    "turnover": 259621665,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 414.05,
+   "high": 424.71,
+   "low": 413.54,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-06"
   },
   {
    "date": "2026-06-10",
@@ -32636,7 +33043,11 @@ window.DATA = {
    "volume": 1689969,
    "volumeUnit": "成交張數",
    "turnover": 309540688,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 422.75,
+   "high": 426.9,
+   "low": 405.4,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-06"
   },
   {
    "date": "2026-06-11",
@@ -32644,7 +33055,11 @@ window.DATA = {
    "volume": 1481812,
    "volumeUnit": "成交張數",
    "turnover": 279270297,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 405.68,
+   "high": 411.07,
+   "low": 392.56,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-06"
   },
   {
    "date": "2026-06-12",
@@ -32652,7 +33067,11 @@ window.DATA = {
    "volume": 1220719,
    "volumeUnit": "成交張數",
    "turnover": 229150792,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 411.35,
+   "high": 424.84,
+   "low": 411.35,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-06"
   },
   {
    "date": "2026-06-15",
@@ -32660,7 +33079,11 @@ window.DATA = {
    "volume": 1188372,
    "volumeUnit": "成交張數",
    "turnover": 225151078,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 423.35,
+   "high": 433.05,
+   "low": 423.35,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-06"
   },
   {
    "date": "2026-06-16",
@@ -32668,7 +33091,11 @@ window.DATA = {
    "volume": 1348361,
    "volumeUnit": "成交張數",
    "turnover": 263579391,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 431.33,
+   "high": 436.66,
+   "low": 429.98,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-06"
   },
   {
    "date": "2026-06-17",
@@ -32676,7 +33103,11 @@ window.DATA = {
    "volume": 1336360,
    "volumeUnit": "成交張數",
    "turnover": 243613581,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 428.97,
+   "high": 433.34,
+   "low": 426.55,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-06"
   },
   {
    "date": "2026-06-18",
@@ -32684,7 +33115,11 @@ window.DATA = {
    "volume": 1321365,
    "volumeUnit": "成交張數",
    "turnover": 268462692,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 434.54,
+   "high": 447.06,
+   "low": 434.54,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-06"
   },
   {
    "date": "2026-06-22",
@@ -32692,7 +33127,11 @@ window.DATA = {
    "volume": 1410898,
    "volumeUnit": "成交張數",
    "turnover": 280944242,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 449.85,
+   "high": 459.56,
+   "low": 449.85,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-06"
   },
   {
    "date": "2026-06-23",
@@ -32700,7 +33139,11 @@ window.DATA = {
    "volume": 1569887,
    "volumeUnit": "成交張數",
    "turnover": 317644650,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 453.91,
+   "high": 456.83,
+   "low": 440.81,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-06"
   },
   {
    "date": "2026-06-24",
@@ -32708,7 +33151,11 @@ window.DATA = {
    "volume": 1178481,
    "volumeUnit": "成交張數",
    "turnover": 241262474,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 438.54,
+   "high": 442.46,
+   "low": 431.79,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-06"
   },
   {
    "date": "2026-06-25",
@@ -32716,7 +33163,11 @@ window.DATA = {
    "volume": 1272169,
    "volumeUnit": "成交張數",
    "turnover": 240840506,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 442.8,
+   "high": 447.63,
+   "low": 438.3,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-06"
   },
   {
    "date": "2026-06-26",
@@ -32724,7 +33175,11 @@ window.DATA = {
    "volume": 1449964,
    "volumeUnit": "成交張數",
    "turnover": 261836096,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 438.84,
+   "high": 438.84,
+   "low": 414.87,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-06"
   },
   {
    "date": "2026-06-29",
@@ -32732,7 +33187,11 @@ window.DATA = {
    "volume": 1016640,
    "volumeUnit": "成交張數",
    "turnover": 175921510,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 414.75,
+   "high": 420.92,
+   "low": 409.3,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-06"
   },
   {
    "date": "2026-06-30",
@@ -32740,7 +33199,11 @@ window.DATA = {
    "volume": 1041792,
    "volumeUnit": "成交張數",
    "turnover": 188541540,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 414.56,
+   "high": 427.96,
+   "low": 414.56,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-06"
   },
   {
    "date": "2026-07-01",
@@ -32748,7 +33211,11 @@ window.DATA = {
    "volume": 1369067,
    "volumeUnit": "成交張數",
    "turnover": 248218714,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 430.29,
+   "high": 437.56,
+   "low": 430.29,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-07"
   },
   {
    "date": "2026-07-02",
@@ -32756,7 +33223,11 @@ window.DATA = {
    "volume": 1340448,
    "volumeUnit": "成交張數",
    "turnover": 242505188,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 429.41,
+   "high": 439.51,
+   "low": 424.2,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-07"
   },
   {
    "date": "2026-07-03",
@@ -32764,7 +33235,11 @@ window.DATA = {
    "volume": 1497271,
    "volumeUnit": "成交張數",
    "turnover": 264742268,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 438.16,
+   "high": 445.97,
+   "low": 435.92,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-07"
   },
   {
    "date": "2026-07-06",
@@ -32772,7 +33247,11 @@ window.DATA = {
    "volume": 1520531,
    "volumeUnit": "成交張數",
    "turnover": 305181097,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 447.13,
+   "high": 454.58,
+   "low": 437.21,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-07"
   },
   {
    "date": "2026-07-07",
@@ -32780,7 +33259,11 @@ window.DATA = {
    "volume": 1396579,
    "volumeUnit": "成交張數",
    "turnover": 276471816,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 439.63,
+   "high": 443.0,
+   "low": 418.45,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-07"
   },
   {
    "date": "2026-07-08",
@@ -32788,7 +33271,11 @@ window.DATA = {
    "volume": 1137246,
    "volumeUnit": "成交張數",
    "turnover": 222044766,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 419.78,
+   "high": 424.2,
+   "low": 413.1,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-07"
   },
   {
    "date": "2026-07-09",
@@ -32796,7 +33283,11 @@ window.DATA = {
    "volume": 1110894,
    "volumeUnit": "成交張數",
    "turnover": 236279701,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 423.45,
+   "high": 432.04,
+   "low": 423.45,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-07"
   },
   {
    "date": "2026-07-13",
@@ -32804,7 +33295,11 @@ window.DATA = {
    "volume": 1169598,
    "volumeUnit": "成交張數",
    "turnover": 212848618,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 428.47,
+   "high": 436.77,
+   "low": 417.55,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-07"
   },
   {
    "date": "2026-07-14",
@@ -32812,7 +33307,11 @@ window.DATA = {
    "volume": 1399930,
    "volumeUnit": "成交張數",
    "turnover": 289947486,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 419.28,
+   "high": 420.37,
+   "low": 390.99,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-07"
   },
   {
    "date": "2026-07-15",
@@ -32820,7 +33319,11 @@ window.DATA = {
    "volume": 963385,
    "volumeUnit": "成交張數",
    "turnover": 204334718,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 409.91,
+   "high": 417.64,
+   "low": 409.91,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-07"
   },
   {
    "date": "2026-07-16",
@@ -32828,7 +33331,11 @@ window.DATA = {
    "volume": 1000245,
    "volumeUnit": "成交張數",
    "turnover": 205330111,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 414.88,
+   "high": 414.88,
+   "low": 404.89,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-07"
   },
   {
    "date": "2026-07-17",
@@ -32836,7 +33343,11 @@ window.DATA = {
    "volume": 1025006,
    "volumeUnit": "成交張數",
    "turnover": 202743182,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 401.65,
+   "high": 401.65,
+   "low": 378.2,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-07"
   },
   {
    "date": "2026-07-20",
@@ -32844,7 +33355,11 @@ window.DATA = {
    "volume": 955003,
    "volumeUnit": "成交張數",
    "turnover": 186286530,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 378.15,
+   "high": 378.15,
+   "low": 357.22,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-07"
   },
   {
    "date": "2026-07-21",
@@ -32852,7 +33367,11 @@ window.DATA = {
    "volume": 815728,
    "volumeUnit": "成交張數",
    "turnover": 159392322,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 369.65,
+   "high": 382.59,
+   "low": 369.65,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-07"
   },
   {
    "date": "2026-07-22",
@@ -32860,7 +33379,11 @@ window.DATA = {
    "volume": 943758,
    "volumeUnit": "成交張數",
    "turnover": 186054774,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 385.18,
+   "high": 399.07,
+   "low": 385.18,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-07"
   },
   {
    "date": "2026-07-23",
@@ -32868,7 +33391,11 @@ window.DATA = {
    "volume": 867146,
    "volumeUnit": "成交張數",
    "turnover": 184903304,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 396.21,
+   "high": 399.93,
+   "low": 389.31,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-07"
   },
   {
    "date": "2026-07-24",
@@ -32876,7 +33403,11 @@ window.DATA = {
    "volume": 721156,
    "volumeUnit": "成交張數",
    "turnover": 185753772,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 390.07,
+   "high": 391.89,
+   "low": 377.54,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-07"
   },
   {
    "date": "2026-07-27",
@@ -32884,7 +33415,11 @@ window.DATA = {
    "volume": 754132,
    "volumeUnit": "成交張數",
    "turnover": 163653719,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 377.85,
+   "high": 378.9,
+   "low": 369.52,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-07"
   },
   {
    "date": "2026-07-28",
@@ -32892,7 +33427,11 @@ window.DATA = {
    "volume": 803873,
    "volumeUnit": "成交張數",
    "turnover": 161776634,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 373.42,
+   "high": 373.42,
+   "low": 352.42,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-07"
   },
   {
    "date": "2026-07-29",
@@ -32900,7 +33439,11 @@ window.DATA = {
    "volume": 1069155,
    "volumeUnit": "成交張數",
    "turnover": 186785940,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 352.31,
+   "high": 354.18,
+   "low": 327.79,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-07"
   },
   {
    "date": "2026-07-30",
@@ -32908,7 +33451,11 @@ window.DATA = {
    "volume": 897449,
    "volumeUnit": "成交張數",
    "turnover": 174150558,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 330.72,
+   "high": 340.7,
+   "low": 322.74,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-07"
   },
   {
    "date": "2026-07-31",
@@ -32916,7 +33463,11 @@ window.DATA = {
    "volume": 732453,
    "volumeUnit": "成交張數",
    "turnover": 130024199,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 331.88,
+   "high": 348.59,
+   "low": 331.88,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-07"
   },
   {
    "date": "2026-08-03",
@@ -32924,7 +33475,11 @@ window.DATA = {
    "volume": 682447,
    "volumeUnit": "成交張數",
    "turnover": 132226012,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 349.29,
+   "high": 365.82,
+   "low": 349.14,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-08"
   },
   {
    "date": "2026-08-04",
@@ -32932,7 +33487,11 @@ window.DATA = {
    "volume": 783768,
    "volumeUnit": "成交張數",
    "turnover": 159489264,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 364.8,
+   "high": 376.61,
+   "low": 364.8,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-08"
   },
   {
    "date": "2026-08-05",
@@ -32940,7 +33499,11 @@ window.DATA = {
    "volume": 882982,
    "volumeUnit": "成交張數",
    "turnover": 182591031,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 378.69,
+   "high": 390.96,
+   "low": 378.69,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-08"
   },
   {
    "date": "2026-08-06",
@@ -32948,7 +33511,11 @@ window.DATA = {
    "volume": 842892,
    "volumeUnit": "成交張數",
    "turnover": 224818071,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 383.72,
+   "high": 391.96,
+   "low": 378.5,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-08"
   },
   {
    "date": "2026-08-07",
@@ -32956,7 +33523,11 @@ window.DATA = {
    "volume": 818224,
    "volumeUnit": "成交張數",
    "turnover": 206043637,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 391.77,
+   "high": 394.28,
+   "low": 382.71,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-08"
   },
   {
    "date": "2026-08-10",
@@ -32964,7 +33535,11 @@ window.DATA = {
    "volume": 871512,
    "volumeUnit": "成交張數",
    "turnover": 188766082,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 386.32,
+   "high": 396.92,
+   "low": 386.32,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-08"
   },
   {
    "date": "2026-08-11",
@@ -32972,7 +33547,11 @@ window.DATA = {
    "volume": 853989,
    "volumeUnit": "成交張數",
    "turnover": 183880347,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 390.93,
+   "high": 393.12,
+   "low": 386.09,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-08"
   },
   {
    "date": "2026-08-12",
@@ -32980,7 +33559,11 @@ window.DATA = {
    "volume": 940559,
    "volumeUnit": "成交張數",
    "turnover": 200917880,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 392.0,
+   "high": 402.12,
+   "low": 392.0,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-08"
   },
   {
    "date": "2026-08-13",
@@ -32988,7 +33571,11 @@ window.DATA = {
    "volume": 1042907,
    "volumeUnit": "成交張數",
    "turnover": 248782296,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 403.76,
+   "high": 411.25,
+   "low": 403.76,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-08"
   },
   {
    "date": "2026-08-14",
@@ -32996,7 +33583,11 @@ window.DATA = {
    "volume": 992501,
    "volumeUnit": "成交張數",
    "turnover": 237372937,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 406.45,
+   "high": 409.29,
+   "low": 399.48,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-08"
   },
   {
    "date": "2026-08-17",
@@ -33004,7 +33595,11 @@ window.DATA = {
    "volume": 745811,
    "volumeUnit": "成交張數",
    "turnover": 173191189,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 400.91,
+   "high": 401.03,
+   "low": 395.19,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-08"
   },
   {
    "date": "2026-08-18",
@@ -33012,7 +33607,11 @@ window.DATA = {
    "volume": 1026031,
    "volumeUnit": "成交張數",
    "turnover": 237768204,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 398.61,
+   "high": 400.81,
+   "low": 389.92,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-08"
   },
   {
    "date": "2026-08-19",
@@ -33020,7 +33619,11 @@ window.DATA = {
    "volume": 790217,
    "volumeUnit": "成交張數",
    "turnover": 179226416,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 387.57,
+   "high": 389.78,
+   "low": 379.93,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-08"
   },
   {
    "date": "2026-08-20",
@@ -33028,7 +33631,11 @@ window.DATA = {
    "volume": 863156,
    "volumeUnit": "成交張數",
    "turnover": 183188159,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 386.94,
+   "high": 392.69,
+   "low": 383.94,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-08"
   },
   {
    "date": "2026-08-21",
@@ -33036,7 +33643,11 @@ window.DATA = {
    "volume": 856940,
    "volumeUnit": "成交張數",
    "turnover": 197673238,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 390.13,
+   "high": 390.99,
+   "low": 384.93,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-08"
   },
   {
    "date": "2026-08-24",
@@ -33044,7 +33655,11 @@ window.DATA = {
    "volume": 802939,
    "volumeUnit": "成交張數",
    "turnover": 186358091,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 388.0,
+   "high": 394.35,
+   "low": 386.1,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-08"
   },
   {
    "date": "2026-08-25",
@@ -33052,7 +33667,11 @@ window.DATA = {
    "volume": 701017,
    "volumeUnit": "成交張數",
    "turnover": 168782272,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 384.87,
+   "high": 389.41,
+   "low": 377.51,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-08"
   },
   {
    "date": "2026-08-26",
@@ -33060,7 +33679,11 @@ window.DATA = {
    "volume": 930889,
    "volumeUnit": "成交張數",
    "turnover": 237979116,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 389.13,
+   "high": 395.97,
+   "low": 389.13,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-08"
   },
   {
    "date": "2026-08-27",
@@ -33068,7 +33691,11 @@ window.DATA = {
    "volume": 1036269,
    "volumeUnit": "成交張數",
    "turnover": 280346805,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 397.48,
+   "high": 401.75,
+   "low": 395.73,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-08"
   },
   {
    "date": "2026-08-28",
@@ -33076,7 +33703,11 @@ window.DATA = {
    "volume": 1258761,
    "volumeUnit": "成交張數",
    "turnover": 291031167,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 401.38,
+   "high": 406.24,
+   "low": 399.31,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-08"
   },
   {
    "date": "2026-08-31",
@@ -33084,7 +33715,11 @@ window.DATA = {
    "volume": 972598,
    "volumeUnit": "成交張數",
    "turnover": 321192715,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 401.75,
+   "high": 401.75,
+   "low": 393.34,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-08"
   },
   {
    "date": "2026-09-01",
@@ -33092,7 +33727,11 @@ window.DATA = {
    "volume": 902905,
    "volumeUnit": "成交張數",
    "turnover": 252387965,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 402.12,
+   "high": 412.9,
+   "low": 402.12,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-09"
   },
   {
    "date": "2026-09-02",
@@ -33100,7 +33739,11 @@ window.DATA = {
    "volume": 820814,
    "volumeUnit": "成交張數",
    "turnover": 221773157,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 410.14,
+   "high": 410.97,
+   "low": 406.69,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-09"
   },
   {
    "date": "2026-09-03",
@@ -33108,7 +33751,11 @@ window.DATA = {
    "volume": 984356,
    "volumeUnit": "成交張數",
    "turnover": 241225809,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 407.5,
+   "high": 411.77,
+   "low": 394.74,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-09"
   },
   {
    "date": "2026-09-04",
@@ -33116,7 +33763,11 @@ window.DATA = {
    "volume": 769959,
    "volumeUnit": "成交張數",
    "turnover": 195529166,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 398.83,
+   "high": 405.64,
+   "low": 394.59,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-09"
   },
   {
    "date": "2026-09-07",
@@ -33124,7 +33775,11 @@ window.DATA = {
    "volume": 795411,
    "volumeUnit": "成交張數",
    "turnover": 203603901,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 404.12,
+   "high": 411.23,
+   "low": 404.12,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-09"
   },
   {
    "date": "2026-09-08",
@@ -33132,7 +33787,11 @@ window.DATA = {
    "volume": 871496,
    "volumeUnit": "成交張數",
    "turnover": 214858285,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 410.21,
+   "high": 414.16,
+   "low": 405.6,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-09"
   },
   {
    "date": "2026-09-09",
@@ -33140,7 +33799,11 @@ window.DATA = {
    "volume": 832664,
    "volumeUnit": "成交張數",
    "turnover": 216771977,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 410.11,
+   "high": 413.99,
+   "low": 405.51,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-09"
   },
   {
    "date": "2026-09-10",
@@ -33148,7 +33811,11 @@ window.DATA = {
    "volume": 804217,
    "volumeUnit": "成交張數",
    "turnover": 173278012,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 407.45,
+   "high": 407.45,
+   "low": 403.52,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-09"
   },
   {
    "date": "2026-09-11",
@@ -33156,7 +33823,11 @@ window.DATA = {
    "volume": 826150,
    "volumeUnit": "成交張數",
    "turnover": 185181339,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 403.04,
+   "high": 403.04,
+   "low": 393.76,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-09"
   },
   {
    "date": "2026-09-14",
@@ -33164,7 +33835,11 @@ window.DATA = {
    "volume": 710546,
    "volumeUnit": "成交張數",
    "turnover": 167847114,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 393.37,
+   "high": 396.95,
+   "low": 386.91,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-09"
   },
   {
    "date": "2026-09-15",
@@ -33172,7 +33847,11 @@ window.DATA = {
    "volume": 737030,
    "volumeUnit": "成交張數",
    "turnover": 175404584,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 394.59,
+   "high": 398.02,
+   "low": 388.73,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-09"
   },
   {
    "date": "2026-09-16",
@@ -33180,7 +33859,11 @@ window.DATA = {
    "volume": 777380,
    "volumeUnit": "成交張數",
    "turnover": 183676772,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 390.02,
+   "high": 399.8,
+   "low": 390.02,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-09"
   },
   {
    "date": "2026-09-17",
@@ -33188,7 +33871,11 @@ window.DATA = {
    "volume": 1018315,
    "volumeUnit": "成交張數",
    "turnover": 263239310,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 400.61,
+   "high": 407.8,
+   "low": 397.65,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-09"
   },
   {
    "date": "2026-09-18",
@@ -33196,7 +33883,11 @@ window.DATA = {
    "volume": 1199746,
    "volumeUnit": "成交張數",
    "turnover": 267470201,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 401.05,
+   "high": 412.68,
+   "low": 401.05,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-09"
   },
   {
    "date": "2026-09-21",
@@ -33204,7 +33895,11 @@ window.DATA = {
    "volume": 1021927,
    "volumeUnit": "成交張數",
    "turnover": 212474257,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 413.21,
+   "high": 414.58,
+   "low": 410.24,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-09"
   },
   {
    "date": "2026-09-22",
@@ -33212,7 +33907,11 @@ window.DATA = {
    "volume": 1066989,
    "volumeUnit": "成交張數",
    "turnover": 276895957,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 414.95,
+   "high": 422.3,
+   "low": 414.78,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-09"
   },
   {
    "date": "2026-09-23",
@@ -33220,7 +33919,11 @@ window.DATA = {
    "volume": 930596,
    "volumeUnit": "成交張數",
    "turnover": 251588462,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 414.83,
+   "high": 417.3,
+   "low": 411.81,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-09"
   },
   {
    "date": "2026-09-24",
@@ -33228,7 +33931,11 @@ window.DATA = {
    "volume": 807244,
    "volumeUnit": "成交張數",
    "turnover": 194857450,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 413.22,
+   "high": 413.61,
+   "low": 410.64,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-09"
   },
   {
    "date": "2026-09-29",
@@ -33236,7 +33943,11 @@ window.DATA = {
    "volume": 747337,
    "volumeUnit": "成交張數",
    "turnover": 175357678,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 412.56,
+   "high": 414.95,
+   "low": 410.45,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-09"
   },
   {
    "date": "2026-09-30",
@@ -33244,7 +33955,11 @@ window.DATA = {
    "volume": 996932,
    "volumeUnit": "成交張數",
    "turnover": 232219046,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 414.21,
+   "high": 419.03,
+   "low": 414.21,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-09"
   },
   {
    "date": "2026-10-01",
@@ -33252,7 +33967,11 @@ window.DATA = {
    "volume": 1255319,
    "volumeUnit": "成交張數",
    "turnover": 255826802,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 417.48,
+   "high": 421.21,
+   "low": 417.09,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-10"
   },
   {
    "date": "2026-10-02",
@@ -33260,7 +33979,11 @@ window.DATA = {
    "volume": 1235055,
    "volumeUnit": "成交張數",
    "turnover": 272991656,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 419.94,
+   "high": 426.93,
+   "low": 419.94,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-10"
   },
   {
    "date": "2026-10-05",
@@ -33268,7 +33991,11 @@ window.DATA = {
    "volume": 1294618,
    "volumeUnit": "成交張數",
    "turnover": 321089203,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 429.02,
+   "high": 434.17,
+   "low": 429.02,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-10"
   },
   {
    "date": "2026-10-06",
@@ -33276,7 +34003,11 @@ window.DATA = {
    "volume": 1082830,
    "volumeUnit": "成交張數",
    "turnover": 277318320,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 433.06,
+   "high": 434.3,
+   "low": 428.48,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-10"
   },
   {
    "date": "2026-10-07",
@@ -33284,7 +34015,11 @@ window.DATA = {
    "volume": 1220345,
    "volumeUnit": "成交張數",
    "turnover": 297728502,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 431.38,
+   "high": 435.72,
+   "low": 429.72,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-10"
   },
   {
    "date": "2026-10-08",
@@ -33292,7 +34027,11 @@ window.DATA = {
    "volume": 1092794,
    "volumeUnit": "成交張數",
    "turnover": 255279690,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 428.67,
+   "high": 428.67,
+   "low": 420.56,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-10"
   },
   {
    "date": "2026-10-12",
@@ -33300,7 +34039,11 @@ window.DATA = {
    "volume": 1040945,
    "volumeUnit": "成交張數",
    "turnover": 219817279,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 425.61,
+   "high": 428.59,
+   "low": 423.65,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-10"
   },
   {
    "date": "2026-10-13",
@@ -33308,7 +34051,11 @@ window.DATA = {
    "volume": 1089159,
    "volumeUnit": "成交張數",
    "turnover": 247951708,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 425.07,
+   "high": 425.07,
+   "low": 408.39,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-10"
   },
   {
    "date": "2026-10-14",
@@ -33316,7 +34063,11 @@ window.DATA = {
    "volume": 1056640,
    "volumeUnit": "成交張數",
    "turnover": 227674773,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 415.03,
+   "high": 421.67,
+   "low": 415.03,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-10"
   },
   {
    "date": "2026-10-15",
@@ -33324,7 +34075,11 @@ window.DATA = {
    "volume": 1043536,
    "volumeUnit": "成交張數",
    "turnover": 244321002,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 415.3,
+   "high": 415.3,
+   "low": 395.18,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-10"
   },
   {
    "date": "2026-10-16",
@@ -33332,7 +34087,11 @@ window.DATA = {
    "volume": 989762,
    "volumeUnit": "成交張數",
    "turnover": 221628372,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 397.67,
+   "high": 404.96,
+   "low": 396.8,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-10"
   },
   {
    "date": "2026-10-19",
@@ -33340,7 +34099,11 @@ window.DATA = {
    "volume": 1041906,
    "volumeUnit": "成交張數",
    "turnover": 212052415,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 396.64,
+   "high": 396.64,
+   "low": 384.5,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-10"
   },
   {
    "date": "2026-10-20",
@@ -33348,7 +34111,11 @@ window.DATA = {
    "volume": 1005444,
    "volumeUnit": "成交張數",
    "turnover": 206533740,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 393.73,
+   "high": 398.31,
+   "low": 387.2,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-10"
   },
   {
    "date": "2026-10-21",
@@ -33356,7 +34123,11 @@ window.DATA = {
    "volume": 898957,
    "volumeUnit": "成交張數",
    "turnover": 213821884,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 390.75,
+   "high": 399.21,
+   "low": 390.75,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-10"
   },
   {
    "date": "2026-10-22",
@@ -33364,7 +34135,11 @@ window.DATA = {
    "volume": 1017848,
    "volumeUnit": "成交張數",
    "turnover": 225212361,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 396.32,
+   "high": 400.3,
+   "low": 381.3,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-10"
   },
   {
    "date": "2026-10-27",
@@ -33372,7 +34147,11 @@ window.DATA = {
    "volume": 732245,
    "volumeUnit": "成交張數",
    "turnover": 175398085,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 383.88,
+   "high": 388.39,
+   "low": 375.73,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-10"
   },
   {
    "date": "2026-10-28",
@@ -33380,7 +34159,11 @@ window.DATA = {
    "volume": 738930,
    "volumeUnit": "成交張數",
    "turnover": 162593546,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 382.46,
+   "high": 394.61,
+   "low": 382.46,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-10"
   },
   {
    "date": "2026-10-29",
@@ -33388,7 +34171,11 @@ window.DATA = {
    "volume": 823930,
    "volumeUnit": "成交張數",
    "turnover": 208106736,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 396.4,
+   "high": 397.17,
+   "low": 385.26,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-10"
   },
   {
    "date": "2026-10-30",
@@ -33396,7 +34183,11 @@ window.DATA = {
    "volume": 875008,
    "volumeUnit": "成交張數",
    "turnover": 198182091,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 384.2,
+   "high": 384.2,
+   "low": 365.7,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-10"
   },
   {
    "date": "2026-11-02",
@@ -33404,7 +34195,11 @@ window.DATA = {
    "volume": 687422,
    "volumeUnit": "成交張數",
    "turnover": 154820241,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 368.22,
+   "high": 373.28,
+   "low": 362.18,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-11"
   },
   {
    "date": "2026-11-03",
@@ -33412,7 +34207,11 @@ window.DATA = {
    "volume": 1044296,
    "volumeUnit": "成交張數",
    "turnover": 197177872,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 366.75,
+   "high": 366.75,
+   "low": 345.25,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-11"
   },
   {
    "date": "2026-11-04",
@@ -33420,7 +34219,11 @@ window.DATA = {
    "volume": 1160587,
    "volumeUnit": "成交張數",
    "turnover": 239979947,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 345.86,
+   "high": 349.17,
+   "low": 326.88,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-11"
   },
   {
    "date": "2026-11-05",
@@ -33428,7 +34231,11 @@ window.DATA = {
    "volume": 1003061,
    "volumeUnit": "成交張數",
    "turnover": 178580508,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 341.88,
+   "high": 341.88,
+   "low": 321.23,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-11"
   },
   {
    "date": "2026-11-06",
@@ -33436,7 +34243,11 @@ window.DATA = {
    "volume": 1069692,
    "volumeUnit": "成交張數",
    "turnover": 163831232,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 313.77,
+   "high": 313.77,
+   "low": 294.18,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-11"
   },
   {
    "date": "2026-11-09",
@@ -33444,7 +34255,11 @@ window.DATA = {
    "volume": 693679,
    "volumeUnit": "成交張數",
    "turnover": 130079774,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 305.51,
+   "high": 323.84,
+   "low": 305.51,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-11"
   },
   {
    "date": "2026-11-10",
@@ -33452,7 +34267,11 @@ window.DATA = {
    "volume": 1041134,
    "volumeUnit": "成交張數",
    "turnover": 208091965,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 325.41,
+   "high": 338.52,
+   "low": 325.41,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-11"
   },
   {
    "date": "2026-11-11",
@@ -33460,7 +34279,11 @@ window.DATA = {
    "volume": 959650,
    "volumeUnit": "成交張數",
    "turnover": 201347671,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 333.39,
+   "high": 344.11,
+   "low": 333.05,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-11"
   },
   {
    "date": "2026-11-12",
@@ -33468,7 +34291,11 @@ window.DATA = {
    "volume": 1340914,
    "volumeUnit": "成交張數",
    "turnover": 275942192,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 344.58,
+   "high": 352.57,
+   "low": 335.11,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-11"
   },
   {
    "date": "2026-11-13",
@@ -33476,7 +34303,11 @@ window.DATA = {
    "volume": 1028608,
    "volumeUnit": "成交張數",
    "turnover": 218287565,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 338.33,
+   "high": 351.22,
+   "low": 338.33,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-11"
   },
   {
    "date": "2026-11-16",
@@ -33484,7 +34315,11 @@ window.DATA = {
    "volume": 1009147,
    "volumeUnit": "成交張數",
    "turnover": 169861511,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 341.4,
+   "high": 341.4,
+   "low": 319.12,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-11"
   },
   {
    "date": "2026-11-17",
@@ -33492,7 +34327,11 @@ window.DATA = {
    "volume": 932071,
    "volumeUnit": "成交張數",
    "turnover": 176346089,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 314.68,
+   "high": 314.77,
+   "low": 302.82,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-11"
   },
   {
    "date": "2026-11-18",
@@ -33500,7 +34339,11 @@ window.DATA = {
    "volume": 1000102,
    "volumeUnit": "成交張數",
    "turnover": 213812535,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 308.37,
+   "high": 313.19,
+   "low": 292.51,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-11"
   },
   {
    "date": "2026-11-19",
@@ -33508,7 +34351,11 @@ window.DATA = {
    "volume": 863383,
    "volumeUnit": "成交張數",
    "turnover": 132714840,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 307.41,
+   "high": 307.41,
+   "low": 284.96,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-11"
   },
   {
    "date": "2026-11-20",
@@ -33516,7 +34363,11 @@ window.DATA = {
    "volume": 738951,
    "volumeUnit": "成交張數",
    "turnover": 86011464,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 280.79,
+   "high": 280.79,
+   "low": 262.77,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-11"
   },
   {
    "date": "2026-11-23",
@@ -33524,7 +34375,11 @@ window.DATA = {
    "volume": 928486,
    "volumeUnit": "成交張數",
    "turnover": 162025173,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 260.79,
+   "high": 272.66,
+   "low": 253.74,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-11"
   },
   {
    "date": "2026-11-24",
@@ -33532,7 +34387,11 @@ window.DATA = {
    "volume": 358698,
    "volumeUnit": "成交張數",
    "turnover": 42903077,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 276.63,
+   "high": 293.55,
+   "low": 276.63,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-11"
   },
   {
    "date": "2026-11-25",
@@ -33540,7 +34399,11 @@ window.DATA = {
    "volume": 787491,
    "volumeUnit": "成交張數",
    "turnover": 152961245,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 290.72,
+   "high": 292.22,
+   "low": 270.93,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-11"
   },
   {
    "date": "2026-11-26",
@@ -33548,7 +34411,11 @@ window.DATA = {
    "volume": 610461,
    "volumeUnit": "成交張數",
    "turnover": 121134422,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 278.31,
+   "high": 290.64,
+   "low": 278.31,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-11"
   },
   {
    "date": "2026-11-27",
@@ -33556,7 +34423,11 @@ window.DATA = {
    "volume": 580447,
    "volumeUnit": "成交張數",
    "turnover": 121603542,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 290.16,
+   "high": 292.94,
+   "low": 284.95,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-11"
   },
   {
    "date": "2026-11-30",
@@ -33564,7 +34435,11 @@ window.DATA = {
    "volume": 811180,
    "volumeUnit": "成交張數",
    "turnover": 170836797,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 288.16,
+   "high": 303.17,
+   "low": 288.16,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-11"
   },
   {
    "date": "2026-12-01",
@@ -33572,7 +34447,11 @@ window.DATA = {
    "volume": 848673,
    "volumeUnit": "成交張數",
    "turnover": 186850043,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 305.59,
+   "high": 321.41,
+   "low": 305.59,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-12"
   },
   {
    "date": "2026-12-02",
@@ -33580,7 +34459,11 @@ window.DATA = {
    "volume": 980561,
    "volumeUnit": "成交張數",
    "turnover": 220959151,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 320.28,
+   "high": 329.05,
+   "low": 307.84,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-12"
   },
   {
    "date": "2026-12-03",
@@ -33588,7 +34471,11 @@ window.DATA = {
    "volume": 845214,
    "volumeUnit": "成交張數",
    "turnover": 185542207,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 311.59,
+   "high": 324.94,
+   "low": 311.59,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-12"
   },
   {
    "date": "2026-12-04",
@@ -33596,7 +34483,11 @@ window.DATA = {
    "volume": 883039,
    "volumeUnit": "成交張數",
    "turnover": 197200887,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 326.04,
+   "high": 330.44,
+   "low": 317.67,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-12"
   },
   {
    "date": "2026-12-07",
@@ -33604,7 +34495,11 @@ window.DATA = {
    "volume": 641562,
    "volumeUnit": "成交張數",
    "turnover": 111741150,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 315.46,
+   "high": 315.46,
+   "low": 297.17,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-12"
   },
   {
    "date": "2026-12-08",
@@ -33612,7 +34507,11 @@ window.DATA = {
    "volume": 696428,
    "volumeUnit": "成交張數",
    "turnover": 152983774,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 299.17,
+   "high": 305.99,
+   "low": 291.67,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-12"
   },
   {
    "date": "2026-12-09",
@@ -33620,7 +34519,11 @@ window.DATA = {
    "volume": 742716,
    "volumeUnit": "成交張數",
    "turnover": 146825072,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 303.94,
+   "high": 307.0,
+   "low": 298.57,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-12"
   },
   {
    "date": "2026-12-10",
@@ -33628,7 +34531,11 @@ window.DATA = {
    "volume": 685171,
    "volumeUnit": "成交張數",
    "turnover": 146315604,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 305.22,
+   "high": 313.83,
+   "low": 305.22,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-12"
   },
   {
    "date": "2026-12-11",
@@ -33636,7 +34543,11 @@ window.DATA = {
    "volume": 601383,
    "volumeUnit": "成交張數",
    "turnover": 84869511,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 306.38,
+   "high": 306.38,
+   "low": 289.47,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-12"
   },
   {
    "date": "2026-12-14",
@@ -33644,7 +34555,11 @@ window.DATA = {
    "volume": 702247,
    "volumeUnit": "成交張數",
    "turnover": 131727749,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 291.55,
+   "high": 294.94,
+   "low": 286.63,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-12"
   },
   {
    "date": "2026-12-15",
@@ -33652,7 +34567,11 @@ window.DATA = {
    "volume": 741063,
    "volumeUnit": "成交張數",
    "turnover": 124573358,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 285.56,
+   "high": 289.05,
+   "low": 276.49,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-12"
   },
   {
    "date": "2026-12-16",
@@ -33660,7 +34579,11 @@ window.DATA = {
    "volume": 991841,
    "volumeUnit": "成交張數",
    "turnover": 165822623,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 279.87,
+   "high": 290.92,
+   "low": 265.21,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-12"
   },
   {
    "date": "2026-12-17",
@@ -33668,7 +34591,11 @@ window.DATA = {
    "volume": 715910,
    "volumeUnit": "成交張數",
    "turnover": 133881441,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 293.18,
+   "high": 303.62,
+   "low": 293.18,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-12"
   },
   {
    "date": "2026-12-18",
@@ -33676,7 +34603,11 @@ window.DATA = {
    "volume": 936303,
    "volumeUnit": "成交張數",
    "turnover": 190009954,
-   "turnoverUnit": "金額（仟元）"
+   "turnoverUnit": "金額（仟元）",
+   "open": 306.4,
+   "high": 312.25,
+   "low": 296.4,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-12"
   }
  ],
  "MARGIN": {
