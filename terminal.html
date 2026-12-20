@@ -367,10 +367,10 @@ function rules(r){
     { label:"RSI10 <25（注意反彈）", ok: has(r.r10), hit: has(r.r10) && r.r10 < 25, val:`RSI10 ${fmt(r.r10)}` },
     { label:"RSI10 >80（注意震盪）", ok: has(r.r10), hit: has(r.r10) && r.r10 > 80, val:`RSI10 ${fmt(r.r10)}` },
     { label:"融資日增幅 > 指數日漲幅（注意回檔）", ok: has(r.marginChg) && has(r.chg),
-      hit: has(r.marginChg) && has(r.chg) && r.marginChg > 0 && r.marginChg > r.chg,
+      hit: has(r.marginChg) && has(r.chg) && r.marginChg > 0.01 && r.marginChg > r.chg,
       val:`融資 ${p2(r.marginChg)}　指數 ${p2(r.chg)}` + (r.marginFinal===false ? "（融資為初步值）" : "") },
     { label:"融資日跌幅 > 指數日跌幅（接近底部）", ok: has(r.marginChg) && has(r.chg),
-      hit: has(r.marginChg) && has(r.chg) && r.marginChg < 0 && -r.marginChg > -r.chg,
+      hit: has(r.marginChg) && has(r.chg) && r.marginChg < -0.01 && -r.marginChg > -r.chg,
       val:`融資 ${p2(r.marginChg)}　指數 ${p2(r.chg)}` + (r.marginFinal===false ? "（融資為初步值）" : "") },
     { label:"成交量日變動 > 50%（可能轉折）", ok: has(r.volChg), hit: has(r.volChg) && r.volChg > 0.5,
       val:`成交量 ${fmt(r.volYi)} 億股　日變動 ${p2(r.volChg)}` },
@@ -394,7 +394,7 @@ function alertsHTML(target){
     <div class="panel-head"><span class="ptitle">自訂條件提示</span></div>
     ${blocks}
     <div class="dim small">▶ 表示當日符合條件；· 表示未符合；? 表示資料不足（EMA60 需 60 個交易日、融資只有最近 3 個月）。
-    成交量那條是和前一個交易日相比增加超過 50%（減少不算）。融資兩條的判斷方式：「增幅 > 漲幅」= 融資日變動為正且大於指數日漲跌；「跌幅 > 跌幅」= 融資日變動為負且跌幅大於指數跌幅（指數上漲時視為指數跌幅為負）。
+    成交量那條是和前一個交易日相比增加超過 50%（減少不算）。融資兩條的判斷方式：「增幅 > 漲幅」= 融資日變動 > +1% 且大於指數日漲跌；「跌幅 > 跌幅」= 融資日變動 < −1% 且跌幅大於指數跌幅（指數上漲時視為指數跌幅為負）；融資日變動在 ±1% 以內一律不提示。
     以上文字依你設定的條件機械式比對產生，不是投資建議。</div>
   </div>`;
 }
