@@ -79,20 +79,27 @@ for y, m in sorted(need | set(months_to_fetch())):
     if not got and (y, m) != months_to_fetch()[-1]:
         errors.append(f"TAIEX 開高低 {y}-{m:02d}: {perr}")
 
-sw, err = L.fetch_json(L.TPEX_OPENAPI, os.path.join(L.RAW, "TPEX_openapi_swagger.json"))
-url = L.find_tpex_index_path(sw) if sw else None
-if not url:
-    errors.append(f"TPEX 開高低：在櫃買 OpenAPI 說明文件裡找不到櫃買指數歷史資料（{err or '沒有符合的 API'}）")
-else:
-    j, err = L.fetch_json(url, os.path.join(L.RAW, "TPEX_OHLC_openapi.json"))
+need = {tuple(map(int, r["date"][:7].split("-"))) for r in D.get("TPEX", []) if r.get("open") is None}
+for y, m in sorted(need | set(months_to_fetch())):
+    j, err = L.fetch_json(L.tpex_ohlc_url(y, m), os.path.join(L.RAW, f"TPEX_OHLC_{y}{m:02d}.json"))
+    rows, perr = (None, err) if err else L.parse_tpex_ohlc_month(j)
+    if rows:
+        n, bad = L.merge_ohlc(D.get("TPEX"), rows, f"櫃買中心 櫃買指數(月查詢) {y}-{m:02d}")
+        if bad:
+            errors.append(f"TPEX 開高低 {y}-{m:02d} 收盤價和成交量值指數對不上，未採用：{bad}")
+    elif (y, m) != months_to_fetch()[-1]:
+        errors.append(f"TPEX 開高低 {y}-{m:02d}: {perr}")
+# 備援：月查詢抓不到時，最近幾天用 OpenAPI tpex_index 補
+if any(r.get("open") is None for r in D.get("TPEX", [])[-5:]):
+    j, err = L.fetch_json(L.TPEX_INDEX_RECENT, os.path.join(L.RAW, "TPEX_OHLC_openapi.json"))
     rows, perr = (None, err) if err else L.parse_tpex_ohlc(j)
     if rows:
-        n, bad = L.merge_ohlc(D.get("TPEX"), rows, f"櫃買 OpenAPI {url}")
-        notes.append(f"TPEX 開高低 補上 {n} 天（來源 {url}）")
-        if bad:
-            errors.append(f"TPEX 開高低 收盤價對不上，未採用：{bad[:10]}")
+        n, bad = L.merge_ohlc(D.get("TPEX"), rows, "櫃買 OpenAPI tpex_index")
+        notes.append(f"TPEX 開高低 備援補上 {n} 天")
     else:
-        errors.append(f"TPEX 開高低：{perr}")
+        notes.append(f"TPEX 開高低 備援也沒抓到：{perr}")
+n_ohlc = {k: sum(1 for r in D.get(k, []) if r.get("open") is not None) for k in ("TAIEX", "TPEX")}
+notes.append(f"開高低 加權 {n_ohlc['TAIEX']}/{len(D.get('TAIEX', []))} 天、櫃買 {n_ohlc['TPEX']}/{len(D.get('TPEX', []))} 天")
 
 # 3. 融資
 M = D.setdefault("MARGIN", {})

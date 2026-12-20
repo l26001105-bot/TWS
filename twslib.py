@@ -1,6 +1,6 @@
 """TWS 共用函式：抓檔、數字解析、data.js 讀寫、各報表解析。
 所有數字都從抓到的原始檔解析；解析不了就回 None，絕不自己填。"""
-import hashlib, json, os, ssl, time, urllib.request
+import hashlib, json, os, ssl, time, urllib.error, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA_JS = os.path.join(HERE, "data.js")
@@ -10,16 +10,28 @@ CTX = ssl.create_default_context()
 PAUSE = 3  # 每次請求間隔秒數
 
 
-def fetch_json(url, path):
-    """抓 url，原始內容存到 path，回傳 (JSON 或 None, 錯誤或 None)。"""
-    try:
-        req = urllib.request.Request(url, headers=UA)
-        with urllib.request.urlopen(req, timeout=30, context=CTX) as r:
-            body = r.read()
-    except Exception as e:
-        return None, f"連線失敗：{e}"
-    finally:
-        time.sleep(PAUSE)
+def fetch_json(url, path, tries=3):
+    """抓 url，原始內容存到 path，回傳 (JSON 或 None, 錯誤或 None)。
+    連線失敗（逾時、HTTP 5xx 如 525 等暫時性錯誤）會等 5、10 秒後重試，最多 tries 次。"""
+    body, last = None, None
+    for k in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=30, context=CTX) as r:
+                body = r.read()
+            break
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code < 500 and e.code != 429:
+                break                      # 4xx（除了 429）重試也沒用
+        except Exception as e:
+            last = e
+        finally:
+            time.sleep(PAUSE)
+        if k + 1 < tries:
+            time.sleep(5 * (k + 1))
+    if body is None:
+        return None, f"連線失敗（試了 {k + 1} 次）：{last}"
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "wb") as f:
         f.write(body)
@@ -326,3 +338,30 @@ def merge_ohlc(rows, ohlc, src):
         r["ohlcSource"] = src
         n += 1
     return n, mismatch
+
+
+def tpex_ohlc_url(y, m):
+    """櫃買中心「櫃買指數(月查詢)」：日期、開市、最高、最低、收市、漲/跌。"""
+    return f"https://www.tpex.org.tw/www/zh-tw/indexInfo/inx?date={y}/{m:02d}/01&response=json"
+
+
+TPEX_INDEX_RECENT = "https://www.tpex.org.tw/openapi/v1/tpex_index"   # 只有最近幾天，當備援
+
+
+def parse_tpex_ohlc_month(j):
+    cands = []
+    if isinstance(j, dict):
+        cands.append((j.get("fields"), j.get("data") or j.get("aaData")))
+        for t in j.get("tables") or []:
+            if isinstance(t, dict):
+                cands.append((t.get("fields"), t.get("data")))
+    for f, data in cands:
+        if not f or not data:
+            continue
+        iD, iO, iH, iL, iC = pick(f, "日期"), pick(f, "開"), pick(f, "最高"), pick(f, "最低"), pick(f, "收")
+        if None in (iD, iO, iH, iL, iC):
+            continue
+        rows = [{"date": any_date_to_iso(r[iD]), "open": num(r[iO]), "high": num(r[iH]),
+                 "low": num(r[iL]), "close": num(r[iC])} for r in data]
+        return [r for r in rows if r["date"]], None
+    return None, "找不到開市/最高/最低/收市欄位"
