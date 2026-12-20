@@ -63,6 +63,37 @@ for y, m in months_to_fetch():
     else:
         errors.append(f"TPEX {y}-{m:02d}: {perr}")
 
+# 2b. 開高低（K 線用）：沒有開高低的月份補抓一次，本月／上月每次都抓
+need = {tuple(map(int, r["date"][:7].split("-"))) for r in D.get("TAIEX", []) if r.get("open") is None}
+for y, m in sorted(need | set(months_to_fetch())):
+    got = False
+    for i, url in enumerate(L.taiex_ohlc_urls(y, m)):
+        j, err = L.fetch_json(url, os.path.join(L.RAW, f"TAIEX_OHLC_{y}{m:02d}.json"))
+        rows, perr = (None, err) if err else L.parse_taiex_ohlc(j)
+        if rows:
+            n, bad = L.merge_ohlc(D.get("TAIEX"), rows, f"證交所 MI_5MINS_HIST {y}-{m:02d}")
+            if bad:
+                errors.append(f"TAIEX 開高低 {y}-{m:02d} 收盤價和 FMTQIK 對不上，未採用：{bad}")
+            got = True
+            break
+    if not got and (y, m) != months_to_fetch()[-1]:
+        errors.append(f"TAIEX 開高低 {y}-{m:02d}: {perr}")
+
+sw, err = L.fetch_json(L.TPEX_OPENAPI, os.path.join(L.RAW, "TPEX_openapi_swagger.json"))
+url = L.find_tpex_index_path(sw) if sw else None
+if not url:
+    errors.append(f"TPEX 開高低：在櫃買 OpenAPI 說明文件裡找不到櫃買指數歷史資料（{err or '沒有符合的 API'}）")
+else:
+    j, err = L.fetch_json(url, os.path.join(L.RAW, "TPEX_OHLC_openapi.json"))
+    rows, perr = (None, err) if err else L.parse_tpex_ohlc(j)
+    if rows:
+        n, bad = L.merge_ohlc(D.get("TPEX"), rows, f"櫃買 OpenAPI {url}")
+        notes.append(f"TPEX 開高低 補上 {n} 天（來源 {url}）")
+        if bad:
+            errors.append(f"TPEX 開高低 收盤價對不上，未採用：{bad[:10]}")
+    else:
+        errors.append(f"TPEX 開高低：{perr}")
+
 # 3. 融資
 M = D.setdefault("MARGIN", {})
 for mkt, tag in (("TAIEX", "twse"), ("TPEX", "tpex_new")):

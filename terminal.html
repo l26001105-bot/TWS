@@ -37,7 +37,25 @@
   #msg.err{color:var(--up)}
 
   /* 主畫面 */
-  #screen{flex:1;overflow:auto;padding:12px 14px 20px}
+  #screen{flex:1;overflow:auto;padding:12px 14px 20px;display:grid;grid-template-columns:minmax(0,680px) minmax(460px,1fr);gap:18px;align-items:start}
+  #main{min-width:0;overflow-x:auto}
+  #side{min-width:0;display:flex;flex-direction:column;gap:14px;position:sticky;top:0}
+  @media (max-width:1180px){ #screen{grid-template-columns:minmax(0,1fr)} #side{position:static} }
+  .panel{border:1px solid var(--faint);padding:8px 10px;background:#050300}
+  .panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px}
+  .ptitle{background:var(--amber);color:#000;padding:0 8px;font-weight:700}
+  .tabs button{background:#000;color:var(--dim);border:1px solid var(--faint);font:inherit;font-size:13px;padding:2px 10px;cursor:pointer;margin-left:4px}
+  .tabs button.on{color:#000;background:var(--amber);border-color:var(--amber)}
+  .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;margin-bottom:2px}
+  #chartInfo{font-size:12px;min-height:18px;margin-bottom:4px;font-variant-numeric:tabular-nums}
+  #kchart{display:block;width:100%;cursor:crosshair;touch-action:pan-y}
+  .small{font-size:12px;line-height:1.6;margin-top:6px}
+  .ablock{margin:4px 0 12px}
+  .aname{font-weight:700;border-bottom:1px solid var(--line);padding-bottom:3px;margin-bottom:4px}
+  .arow{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:6px;padding:3px 4px;color:var(--dim);font-size:13px}
+  .arow .aval{font-variant-numeric:tabular-nums;font-size:12px;text-align:right}
+  .arow.hit{color:#000;background:var(--amber);font-weight:700}
+  .arow.hit .aval{font-weight:400}
   .mkt{margin-bottom:22px}
   .mkt-head{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:baseline;border-bottom:1px solid var(--faint);padding-bottom:4px;margin-bottom:10px}
   .mkt-head .name{background:var(--amber);color:#000;padding:0 8px;font-weight:700}
@@ -76,7 +94,7 @@
   <span id="clock"></span>
 </div>
 <div id="msg"></div>
-<div id="screen"></div>
+<div id="screen"><div id="main"></div><div id="side"></div></div>
 <div id="ticker"><span class="label">成交值前 20</span><div class="viewport"><div class="track" id="track"></div></div></div>
 
 <script src="data.js"></script>
@@ -139,7 +157,7 @@ function build(rows, volToShares, turnoverToYuan){
     const shares = r._vol==null ? null : volToShares(r._vol);
     const pShares = prev && prev._vol!=null ? volToShares(prev._vol) : null;
     return {
-      date:r.date, close:r.close,
+      date:r.date, close:r.close, open:r.open??null, high:r.high??null, low:r.low??null,
       chgPt: prev ? r.close - prev.close : null,
       chg:   prev ? r.close/prev.close - 1 : null,
       e10:e10[i], e20:e20[i], e60:e60[i], r10:r10[i], r20:r20[i],
@@ -200,7 +218,7 @@ function renderMarket(m, target){
 }
 
 function showDay(target, note){
-  screen.innerHTML =
+  $("#main").innerHTML =
     MKT.map(m=>renderMarket(m, target)).join("") +
     `<div class="foot">
       資料日 ${dot(target)}｜來源：data.js（證交所 FMTQIK、櫃買中心每日成交量值指數），最後更新 ${stamp(UPDATED)}<br>
@@ -210,10 +228,196 @@ function showDay(target, note){
         : `融資欄位：data.js 尚未包含融資餘額資料（執行 fetch_margin.py 後會顯示），故留空。`}
       ${HAS_MARGIN ? "標「*」的融資餘額是當晚公布的初步值（今日餘額），隔一個交易日會自動換成正式數字（隔日報表的前日餘額）。" : ""}
       櫃買成交量由「成交張數」× 1,000 股換算。<br>
-      本畫面僅呈現歷史資料與計算結果，不構成任何投資建議。
+      左側表格與右側圖表僅呈現歷史資料與計算結果；右側「自訂條件提示」是依你設定的條件機械式比對，都不構成投資建議。
     </div>`;
+  renderSide(target);
   say(note || `顯示 ${dot(target)}`);
 }
+
+/* ---------- 右側：日 K 線圖 ＋ EMA ＋ 成交量 ---------- */
+const CHART_N = 120;                       // 圖上顯示到指定日為止的最近 120 個交易日
+const C_E10 = "#ffe066", C_E20 = "#4cc9f0", C_E60 = "#ff6bd6";
+const UP = "#ff3b3b", DOWN = "#22d34a", AMBER = "#ffb000", DIM = "#a86f00", FAINT = "#3a2800";
+let chartKey = "TAIEX", chartWin = [], chartGeo = null, hoverIdx = null, lastTarget = null;
+
+function chartPanelHTML(){
+  return `<div class="panel" id="chartPanel">
+    <div class="panel-head">
+      <span class="ptitle">指數日K走勢</span>
+      <span class="tabs">${MKT.map(m=>`<button type="button" data-k="${m.key}" class="${m.key===chartKey?"on":""}">${m.name}</button>`).join("")}</span>
+    </div>
+    <div class="legend"><span style="color:${C_E10}">━ EMA10</span><span style="color:${C_E20}">━ EMA20</span><span style="color:${C_E60}">━ EMA60</span><span class="dim">下方：成交量（億股）</span></div>
+    <div id="chartInfo" class="dim"></div>
+    <canvas id="kchart"></canvas>
+    <div id="chartNote" class="dim small"></div>
+  </div>`;
+}
+
+function drawChart(target){
+  const cv = $("#kchart"); if (!cv) return;
+  const m = MKT.find(x=>x.key===chartKey);
+  const idx = m.rows.findIndex(r=>r.date===target);
+  const end = idx>=0 ? idx : m.rows.length-1;
+  chartWin = m.rows.slice(Math.max(0, end-CHART_N+1), end+1);
+  const W = cv.parentElement.clientWidth - 2, H = Math.max(320, Math.min(460, Math.round(W*0.62)));
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = W*dpr; cv.height = H*dpr; cv.style.width = W+"px"; cv.style.height = H+"px";
+  const g = cv.getContext("2d"); g.setTransform(dpr,0,0,dpr,0,0);
+  g.fillStyle = "#000"; g.fillRect(0,0,W,H);
+  const n = chartWin.length;
+  if (!n){ g.fillStyle = DIM; g.font = "13px monospace"; g.fillText("沒有資料", 10, 20); return; }
+
+  const padL = 6, padR = 64, top = 8, gap = 18, xLab = 18;
+  const plotW = W - padL - padR;
+  const priceH = Math.round((H - top - gap - xLab) * 0.72), volTop = top + priceH + gap, volH = H - volTop - xLab;
+  const hasOHLC = chartWin.some(r=>r.open!=null);
+  // 價格範圍
+  let lo = Infinity, hi = -Infinity;
+  chartWin.forEach(r=>{
+    [r.low, r.high, r.close, r.e10, r.e20, r.e60].forEach(v=>{ if (v!=null && isFinite(v)){ lo=Math.min(lo,v); hi=Math.max(hi,v); } });
+  });
+  const pad = (hi-lo)*0.04 || 1; lo -= pad; hi += pad;
+  const vmax = Math.max(...chartWin.map(r=>r.volYi||0)) || 1;
+  const slot = plotW / n, bw = Math.max(1, Math.min(9, slot*0.62));
+  const X = i => padL + slot*i + slot/2;
+  const Y = v => top + (hi - v) / (hi - lo) * priceH;
+  chartGeo = { padL, slot, n, top, H, W, padR };
+
+  // 格線與價格刻度
+  g.font = "11px " + getComputedStyle(document.body).fontFamily;
+  g.textBaseline = "middle";
+  const ticks = 5, stepv = (hi-lo)/ticks;
+  for (let t=0;t<=ticks;t++){
+    const v = lo + stepv*t, y = Y(v);
+    g.strokeStyle = FAINT; g.lineWidth = 1; g.beginPath(); g.moveTo(padL, Math.round(y)+.5); g.lineTo(padL+plotW, Math.round(y)+.5); g.stroke();
+    g.fillStyle = DIM; g.fillText(fmt(v, v>=1000?0:2), padL+plotW+6, y);
+  }
+  // 月份刻度
+  g.textBaseline = "alphabetic";
+  let lastM = null;
+  chartWin.forEach((r,i)=>{
+    const mth = r.date.slice(0,7);
+    if (mth !== lastM){
+      if (lastM !== null){
+        g.strokeStyle = FAINT; g.beginPath(); g.moveTo(Math.round(X(i)-slot/2)+.5, top); g.lineTo(Math.round(X(i)-slot/2)+.5, volTop+volH); g.stroke();
+        g.fillStyle = DIM; g.fillText(r.date.slice(5,7)+"月", X(i)-slot/2+3, H-4);
+      }
+      lastM = mth;
+    }
+  });
+
+  // K 棒或收盤線
+  if (hasOHLC){
+    chartWin.forEach((r,i)=>{
+      if (r.open==null){                     // 個別缺開高低的日子：只畫收盤點
+        g.fillStyle = DIM; g.fillRect(X(i)-1, Y(r.close)-1, 2, 2); return;
+      }
+      const upc = r.close >= r.open, col = upc ? UP : DOWN;
+      g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(Math.round(X(i))+.5, Y(r.high)); g.lineTo(Math.round(X(i))+.5, Y(r.low)); g.stroke();
+      const y1 = Y(Math.max(r.open,r.close)), y2 = Y(Math.min(r.open,r.close));
+      g.fillRect(Math.round(X(i)-bw/2), y1, Math.max(1,Math.round(bw)), Math.max(1, y2-y1));
+    });
+  } else {
+    g.strokeStyle = AMBER; g.lineWidth = 1.4; g.beginPath();
+    chartWin.forEach((r,i)=>{ i ? g.lineTo(X(i),Y(r.close)) : g.moveTo(X(i),Y(r.close)); }); g.stroke();
+  }
+  // EMA
+  [[ "e10", C_E10 ], [ "e20", C_E20 ], [ "e60", C_E60 ]].forEach(([k,col])=>{
+    g.strokeStyle = col; g.lineWidth = 1.3; g.beginPath(); let on = false;
+    chartWin.forEach((r,i)=>{ const v=r[k]; if (v==null){ on=false; return; } on ? g.lineTo(X(i),Y(v)) : g.moveTo(X(i),Y(v)); on = true; });
+    g.stroke();
+  });
+  // 成交量
+  g.fillStyle = DIM; g.textBaseline = "middle"; g.fillText(fmt(vmax,0), padL+plotW+6, volTop+6);
+  chartWin.forEach((r,i)=>{
+    if (r.volYi==null) return;
+    const h = r.volYi / vmax * volH;
+    g.fillStyle = (r.chg==null || r.chg>=0) ? UP : DOWN;
+    g.globalAlpha = 0.75; g.fillRect(Math.round(X(i)-bw/2), volTop+volH-h, Math.max(1,Math.round(bw)), h); g.globalAlpha = 1;
+  });
+  g.strokeStyle = FAINT; g.beginPath(); g.moveTo(padL, volTop+volH+.5); g.lineTo(padL+plotW, volTop+volH+.5); g.stroke();
+
+  // 指定日 / 滑鼠位置
+  const hi_i = hoverIdx!=null && hoverIdx<n ? hoverIdx : n-1;
+  g.strokeStyle = "rgba(255,176,0,.45)"; g.setLineDash([3,3]);
+  g.beginPath(); g.moveTo(Math.round(X(hi_i))+.5, top); g.lineTo(Math.round(X(hi_i))+.5, volTop+volH); g.stroke(); g.setLineDash([]);
+  const r = chartWin[hi_i];
+  $("#chartInfo").innerHTML =
+    `${dot(r.date)}　` + (r.open!=null ? `開 ${fmt(r.open)}　高 ${fmt(r.high)}　低 ${fmt(r.low)}　` : "") +
+    `收 <span class="${cls(r.chg)}">${fmt(r.close)} ${pct(r.chg)}</span>　` +
+    `<span style="color:${C_E10}">${fmt(r.e10)}</span>　<span style="color:${C_E20}">${fmt(r.e20)}</span>　<span style="color:${C_E60}">${fmt(r.e60)}</span>　量 ${fmt(r.volYi)} 億股`;
+  const missing = chartWin.filter(r=>r.open==null).length;
+  $("#chartNote").textContent =
+    `${dot(chartWin[0].date)} ～ ${dot(chartWin[n-1].date)}，${n} 個交易日。` +
+    (!hasOHLC ? "data.js 還沒有這個指數的開高低資料，先以收盤線顯示（下次自動更新後會變成 K 棒）。"
+      : missing ? `其中 ${missing} 天缺開高低，只標收盤點。` : "") +
+    "紅 K：收盤 ≥ 開盤；綠 K：收盤 < 開盤。";
+}
+
+/* ---------- 右側：自訂規則提示 ---------- */
+function rules(r){
+  const has = v => v!=null && isFinite(v);
+  const p2 = v => has(v) ? (v>0?"+":"")+(v*100).toFixed(2)+"%" : DASH;
+  return [
+    { label:"<10EMA * 減碼部位", ok: has(r.e10), hit: has(r.e10) && r.close < r.e10, val:`收盤 ${fmt(r.close)}　EMA10 ${fmt(r.e10)}` },
+    { label:"<20EMA * 減碼部位", ok: has(r.e20), hit: has(r.e20) && r.close < r.e20, val:`收盤 ${fmt(r.close)}　EMA20 ${fmt(r.e20)}` },
+    { label:"<60EMA * 減碼部位", ok: has(r.e60), hit: has(r.e60) && r.close < r.e60, val:`收盤 ${fmt(r.close)}　EMA60 ${fmt(r.e60)}` },
+    { label:"RSI10 <25（注意反彈）", ok: has(r.r10), hit: has(r.r10) && r.r10 < 25, val:`RSI10 ${fmt(r.r10)}` },
+    { label:"RSI10 >80（注意震盪）", ok: has(r.r10), hit: has(r.r10) && r.r10 > 80, val:`RSI10 ${fmt(r.r10)}` },
+    { label:"融資日增幅 > 指數日漲幅（注意回檔）", ok: has(r.marginChg) && has(r.chg),
+      hit: has(r.marginChg) && has(r.chg) && r.marginChg > 0 && r.marginChg > r.chg,
+      val:`融資 ${p2(r.marginChg)}　指數 ${p2(r.chg)}` + (r.marginFinal===false ? "（融資為初步值）" : "") },
+    { label:"融資日跌幅 > 指數日跌幅（接近底部）", ok: has(r.marginChg) && has(r.chg),
+      hit: has(r.marginChg) && has(r.chg) && r.marginChg < 0 && -r.marginChg > -r.chg,
+      val:`融資 ${p2(r.marginChg)}　指數 ${p2(r.chg)}` + (r.marginFinal===false ? "（融資為初步值）" : "") },
+  ];
+}
+function alertsHTML(target){
+  const blocks = MKT.map(m=>{
+    const r = m.rows.find(x=>x.date===target);
+    if (!r) return `<div class="ablock"><div class="aname">${m.name}</div><div class="dim">${dot(target)} 無資料</div></div>`;
+    const rs = rules(r), hits = rs.filter(x=>x.hit);
+    return `<div class="ablock">
+      <div class="aname">${m.name}　<span class="dim">${dot(target)}　觸發 ${hits.length} / ${rs.length}</span></div>
+      ${rs.map(x=>`<div class="arow ${x.hit?"hit":""}">
+          <span class="mark">${x.hit?"▶":(x.ok?"·":"?")}</span>
+          <span class="alabel">${x.label}</span>
+          <span class="aval">${x.ok ? x.val : "資料不足"}</span>
+        </div>`).join("")}
+    </div>`;
+  }).join("");
+  return `<div class="panel" id="alertPanel">
+    <div class="panel-head"><span class="ptitle">自訂條件提示</span></div>
+    ${blocks}
+    <div class="dim small">▶ 表示當日符合條件；· 表示未符合；? 表示資料不足（EMA60 需 60 個交易日、融資只有最近 3 個月）。
+    融資兩條的判斷方式：「增幅 > 漲幅」= 融資日變動為正且大於指數日漲跌；「跌幅 > 跌幅」= 融資日變動為負且跌幅大於指數跌幅（指數上漲時視為指數跌幅為負）。
+    以上文字依你設定的條件機械式比對產生，不是投資建議。</div>
+  </div>`;
+}
+function renderSide(target){
+  lastTarget = target; hoverIdx = null;
+  $("#side").innerHTML = chartPanelHTML() + alertsHTML(target);
+  $("#chartPanel .tabs").addEventListener("click", e=>{
+    const k = e.target.dataset && e.target.dataset.k; if (!k) return;
+    chartKey = k; try { localStorage.setItem("tws.chartKey", k); } catch(_){}
+    renderSide(lastTarget);
+  });
+  const cv = $("#kchart");
+  const pick = ev=>{
+    if (!chartGeo) return null;
+    const rect = cv.getBoundingClientRect(), x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+    const i = Math.floor((x - chartGeo.padL) / chartGeo.slot);
+    return i>=0 && i<chartGeo.n ? i : null;
+  };
+  cv.addEventListener("mousemove", ev=>{ const i = pick(ev); if (i!==hoverIdx){ hoverIdx = i; drawChart(lastTarget); } });
+  cv.addEventListener("mouseleave", ()=>{ hoverIdx = null; drawChart(lastTarget); });
+  cv.addEventListener("touchmove", ev=>{ const i = pick(ev); if (i!=null){ hoverIdx = i; drawChart(lastTarget); } }, {passive:true});
+  drawChart(target);
+}
+try { const k = localStorage.getItem("tws.chartKey"); if (k && MKT.some(m=>m.key===k)) chartKey = k; } catch(_){}
+let rsT = null;
+window.addEventListener("resize", ()=>{ clearTimeout(rsT); rsT = setTimeout(()=>lastTarget && drawChart(lastTarget), 120); });
 
 /* ---------- 交易日欄位 ---------- */
 let current = latest;

@@ -226,3 +226,103 @@ def apply_margin(store, dates, iso, parsed, src):
     if parsed.get("prev") is not None and i > 0:
         p = dates[i - 1]
         store[p] = {"date": p, "balance": parsed["prev"], "final": True, "source": src + "（隔日報表的前日餘額）"}
+
+
+# ---------- 指數開高低收（K 線用）----------
+def any_date_to_iso(s):
+    """支援 '115/12/15'、'1151215'、'20261215'、'2026-12-15'、'2026/12/15'。"""
+    t = str(s or "").strip()
+    try:
+        if "/" in t:
+            a, b, c = t.split("/")
+            y = int(a) + 1911 if int(a) < 1911 else int(a)
+            return f"{y:04d}-{int(b):02d}-{int(c):02d}"
+        if "-" in t and len(t) == 10:
+            return t
+        if t.isdigit() and len(t) == 7:
+            return f"{int(t[:3]) + 1911:04d}-{t[3:5]}-{t[5:]}"
+        if t.isdigit() and len(t) == 8:
+            return f"{t[:4]}-{t[4:6]}-{t[6:]}"
+    except Exception:
+        pass
+    return None
+
+
+def taiex_ohlc_urls(y, m):
+    d = f"{y}{m:02d}01"
+    return [f"https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date={d}&response=json",
+            f"https://www.twse.com.tw/indicesReport/MI_5MINS_HIST?response=json&date={d}"]
+
+
+def parse_taiex_ohlc(j):
+    """證交所 發行量加權股價指數歷史資料：日期、開盤指數、最高指數、最低指數、收盤指數。"""
+    cands = []
+    if isinstance(j, dict):
+        cands.append((j.get("fields"), j.get("data")))
+        for t in j.get("tables") or []:
+            if isinstance(t, dict):
+                cands.append((t.get("fields"), t.get("data")))
+    for f, data in cands:
+        if not f or not data:
+            continue
+        iD, iO, iH, iL, iC = pick(f, "日期"), pick(f, "開盤"), pick(f, "最高"), pick(f, "最低"), pick(f, "收盤")
+        if None in (iD, iO, iH, iL, iC):
+            continue
+        rows = []
+        for r in data:
+            rows.append({"date": any_date_to_iso(r[iD]), "open": num(r[iO]), "high": num(r[iH]),
+                         "low": num(r[iL]), "close": num(r[iC])})
+        return [r for r in rows if r["date"]], None
+    return None, f"找不到開盤/最高/最低/收盤欄位（stat={(j or {}).get('stat') if isinstance(j, dict) else '?'}）"
+
+
+TPEX_OPENAPI = "https://www.tpex.org.tw/openapi/swagger.json"
+
+
+def find_tpex_index_path(swagger):
+    """從櫃買中心 OpenAPI 說明文件找「櫃買指數歷史資料」那支 API。"""
+    servers = swagger.get("servers") or [{"url": "https://www.tpex.org.tw/openapi/v1"}]
+    base = servers[0].get("url", "").rstrip("/")
+    if base.startswith("/"):
+        base = "https://www.tpex.org.tw" + base
+    best = None
+    for path, ops in (swagger.get("paths") or {}).items():
+        text = json.dumps(ops, ensure_ascii=False)
+        if "櫃買指數" in text and ("歷史" in text or "開市" in text):
+            score = ("歷史" in text) + ("開市" in text) + ("收市" in text)
+            if not best or score > best[0]:
+                best = (score, base + path)
+    return best[1] if best else None
+
+
+def parse_tpex_ohlc(j):
+    """櫃買指數歷史資料：資料日期、開市、最高、最低、收市（OpenAPI 回傳 list of dict）。"""
+    if not isinstance(j, list) or not j or not isinstance(j[0], dict):
+        return None, "格式不是資料列表"
+    keys = list(j[0].keys())
+    def k(*ws):
+        return next((x for x in keys if any(w in x for w in ws)), None)
+    kD, kO, kH, kL, kC = k("日期", "Date"), k("開市", "開盤", "Open"), k("最高", "High"), k("最低", "Low"), k("收市", "收盤", "Close")
+    if None in (kD, kO, kH, kL, kC):
+        return None, f"欄位對不上：{keys}"
+    rows = [{"date": any_date_to_iso(r.get(kD)), "open": num(r.get(kO)), "high": num(r.get(kH)),
+             "low": num(r.get(kL)), "close": num(r.get(kC))} for r in j]
+    return [r for r in rows if r["date"]], None
+
+
+def merge_ohlc(rows, ohlc, src):
+    """把開高低補進既有的指數列（以日期對齊）；收盤價保留原本 FMTQIK／櫃買成交資訊的數字。
+    回傳 (補上的筆數, 收盤價對不上的日期清單)。"""
+    by = {r["date"]: r for r in ohlc if None not in (r["open"], r["high"], r["low"])}
+    n, mismatch = 0, []
+    for r in rows or []:
+        o = by.get(r.get("date"))
+        if not o:
+            continue
+        if r.get("close") is not None and o.get("close") is not None and abs(r["close"] - o["close"]) > 0.011:
+            mismatch.append(r["date"])
+            continue
+        r["open"], r["high"], r["low"] = o["open"], o["high"], o["low"]
+        r["ohlcSource"] = src
+        n += 1
+    return n, mismatch
