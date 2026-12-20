@@ -1,0 +1,50 @@
+name: 每日更新台股資料
+
+on:
+  schedule:
+    # 週一到週五 台北時間 22:45（= UTC 14:45）。GitHub 的排程可能延遲幾分鐘到幾十分鐘。
+    - cron: "45 14 * * 1-5"
+  workflow_dispatch: {}   # 可在 Actions 頁面手動按 Run workflow
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: Asia/Taipei      # 讓「本月／上月」照台北日期算
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 抓最新交易日資料
+        run: python update_daily.py
+
+      - name: 有變動才 commit data.js
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.js
+          if git diff --cached --quiet; then
+            echo "資料沒有變動"
+          else
+            git commit -m "data: $(date '+%Y-%m-%d %H:%M') 更新"
+            git push
+          fi
+
+      - name: 保留這次的執行紀錄
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: update-log
+          path: logs/update.log
+          retention-days: 14
