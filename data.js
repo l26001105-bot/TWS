@@ -13,11 +13,11 @@ window.DATA = {
   "notes": [
    "TPEX.volume 由 raw/TPEX_new_*.json 的「成交張數」欄補入（1 張 = 1,000 股）"
   ],
-  "updatedAt": "2026-12-20T14:49:03+0800",
+  "updatedAt": "2026-12-20T22:08:50+0800",
   "lastRun": {
-   "at": "2026-12-20T14:49:03+0800",
+   "at": "2026-12-20T22:08:50+0800",
    "errors": [
-    "TPEX 融資 2026-11-12: 連線失敗：The read operation timed out"
+    "TPEX 開高低：連線失敗：HTTP Error 525: <none>"
    ],
    "notes": [
     "STOCK_DAY_ALL 1405 筆",
@@ -26,7 +26,7 @@ window.DATA = {
     "t187ap04_L 2 筆"
    ]
   },
-  "version": "9e009807c8c8"
+  "version": "380ba539199f"
  },
  "STOCK_DAY_ALL": [
   {
@@ -29486,1399 +29486,2331 @@ window.DATA = {
    "date": "2026-01-02",
    "close": 29349.81,
    "volumeShares": 10724729528,
-   "turnover": 669781989470
+   "turnover": 669781989470,
+   "open": 29016.68,
+   "high": 29363.43,
+   "low": 29007.75,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-01"
   },
   {
    "date": "2026-01-05",
    "close": 30105.04,
    "volumeShares": 12257092861,
-   "turnover": 800793653955
+   "turnover": 800793653955,
+   "open": 29779.7,
+   "high": 30339.32,
+   "low": 29779.7,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-01"
   },
   {
    "date": "2026-01-06",
    "close": 30576.3,
    "volumeShares": 12040596292,
-   "turnover": 763236739665
+   "turnover": 763236739665,
+   "open": 29933.65,
+   "high": 30576.3,
+   "low": 29933.65,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-01"
   },
   {
    "date": "2026-01-07",
    "close": 30435.47,
    "volumeShares": 14251362877,
-   "turnover": 881736707216
+   "turnover": 881736707216,
+   "open": 30412.32,
+   "high": 30570.26,
+   "low": 30306.16,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-01"
   },
   {
    "date": "2026-01-08",
    "close": 30360.55,
    "volumeShares": 13237635957,
-   "turnover": 759270755036
+   "turnover": 759270755036,
+   "open": 30330.58,
+   "high": 30593.49,
+   "low": 30268.36,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-01"
   },
   {
    "date": "2026-01-09",
    "close": 30288.96,
    "volumeShares": 11350115100,
-   "turnover": 704371387415
+   "turnover": 704371387415,
+   "open": 30370.45,
+   "high": 30500.42,
+   "low": 29925.49,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-01"
   },
   {
    "date": "2026-01-12",
    "close": 30567.29,
    "volumeShares": 10706885024,
-   "turnover": 626408176303
+   "turnover": 626408176303,
+   "open": 30472.7,
+   "high": 30681.99,
+   "low": 30472.7,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-01"
   },
   {
    "date": "2026-01-13",
    "close": 30707.22,
    "volumeShares": 12095287473,
-   "turnover": 749179436618
+   "turnover": 749179436618,
+   "open": 30630.86,
+   "high": 30973.85,
+   "low": 30529.33,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-01"
   },
   {
    "date": "2026-01-14",
    "close": 30941.78,
    "volumeShares": 11337766253,
-   "turnover": 681983353722
+   "turnover": 681983353722,
+   "open": 30742.53,
+   "high": 30994.81,
+   "low": 30742.53,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-01"
   },
   {
    "date": "2026-01-15",
    "close": 30810.58,
    "volumeShares": 11502671786,
-   "turnover": 671953720007
+   "turnover": 671953720007,
+   "open": 30746.98,
+   "high": 30877.31,
+   "low": 30663.87,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-01"
   },
   {
    "date": "2026-01-16",
    "close": 31408.7,
    "volumeShares": 12754630286,
-   "turnover": 851452408675
+   "turnover": 851452408675,
+   "open": 30844.63,
+   "high": 31475.22,
+   "low": 30844.63,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-01"
   },
   {
    "date": "2026-01-19",
    "close": 31639.29,
    "volumeShares": 13668186807,
-   "turnover": 823428003269
+   "turnover": 823428003269,
+   "open": 31336.77,
+   "high": 31827.39,
+   "low": 31285.53,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-01"
   },
   {
    "date": "2026-01-20",
    "close": 31759.99,
    "volumeShares": 13170800649,
-   "turnover": 799639371793
+   "turnover": 799639371793,
+   "open": 31584.34,
+   "high": 31759.99,
+   "low": 31340.1,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-01"
   },
   {
    "date": "2026-01-21",
    "close": 31246.37,
    "volumeShares": 14446040108,
-   "turnover": 899309076186
+   "turnover": 899309076186,
+   "open": 31749.14,
+   "high": 31749.14,
+   "low": 31200.76,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-01"
   },
   {
    "date": "2026-01-22",
    "close": 31746.08,
    "volumeShares": 13104288592,
-   "turnover": 814595841360
+   "turnover": 814595841360,
+   "open": 31371.13,
+   "high": 31890.62,
+   "low": 31371.13,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-01"
   },
   {
    "date": "2026-01-23",
    "close": 31961.51,
    "volumeShares": 12103342453,
-   "turnover": 818428930073
+   "turnover": 818428930073,
+   "open": 31788.77,
+   "high": 32042.44,
+   "low": 31693.15,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-01"
   },
   {
    "date": "2026-01-26",
    "close": 32064.52,
    "volumeShares": 11574650763,
-   "turnover": 747339306040
+   "turnover": 747339306040,
+   "open": 32002.56,
+   "high": 32196.75,
+   "low": 31989.86,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-01"
   },
   {
    "date": "2026-01-27",
    "close": 32317.92,
    "volumeShares": 12767369519,
-   "turnover": 817604546187
+   "turnover": 817604546187,
+   "open": 32095.08,
+   "high": 32428.17,
+   "low": 32095.08,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-01"
   },
   {
    "date": "2026-01-28",
    "close": 32803.82,
    "volumeShares": 12947973323,
-   "turnover": 853922428449
+   "turnover": 853922428449,
+   "open": 32381.76,
+   "high": 32803.82,
+   "low": 32381.76,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-01"
   },
   {
    "date": "2026-01-29",
    "close": 32536.27,
    "volumeShares": 13552952931,
-   "turnover": 959652045839
+   "turnover": 959652045839,
+   "open": 32828.02,
+   "high": 32996.03,
+   "low": 32472.45,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-01"
   },
   {
    "date": "2026-01-30",
    "close": 32063.75,
    "volumeShares": 13417799586,
-   "turnover": 941320964545
+   "turnover": 941320964545,
+   "open": 32555.52,
+   "high": 32555.52,
+   "low": 32004.96,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-01"
   },
   {
    "date": "2026-02-02",
    "close": 31624.03,
    "volumeShares": 11735154321,
-   "turnover": 771419543919
+   "turnover": 771419543919,
+   "open": 32008.46,
+   "high": 32008.46,
+   "low": 31359.95,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-02"
   },
   {
    "date": "2026-02-03",
    "close": 32195.36,
    "volumeShares": 11518844202,
-   "turnover": 821574120123
+   "turnover": 821574120123,
+   "open": 31737.66,
+   "high": 32293.83,
+   "low": 31737.66,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-02"
   },
   {
    "date": "2026-02-04",
    "close": 32289.81,
    "volumeShares": 10160254873,
-   "turnover": 704644032693
+   "turnover": 704644032693,
+   "open": 32196.57,
+   "high": 32380.0,
+   "low": 31942.28,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-02"
   },
   {
    "date": "2026-02-05",
    "close": 31801.27,
    "volumeShares": 11186277150,
-   "turnover": 715168705076
+   "turnover": 715168705076,
+   "open": 32241.64,
+   "high": 32241.64,
+   "low": 31769.08,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-02"
   },
   {
    "date": "2026-02-06",
    "close": 31782.92,
    "volumeShares": 10552234186,
-   "turnover": 700313173141
+   "turnover": 700313173141,
+   "open": 31746.44,
+   "high": 31842.62,
+   "low": 31164.28,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-02"
   },
   {
    "date": "2026-02-09",
    "close": 32404.62,
    "volumeShares": 9406563866,
-   "turnover": 653957736705
+   "turnover": 653957736705,
+   "open": 31956.21,
+   "high": 32666.05,
+   "low": 31956.21,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-02"
   },
   {
    "date": "2026-02-10",
    "close": 33072.97,
    "volumeShares": 8544963373,
-   "turnover": 678490714672
+   "turnover": 678490714672,
+   "open": 32439.71,
+   "high": 33072.97,
+   "low": 32439.71,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-02"
   },
   {
    "date": "2026-02-11",
    "close": 33605.71,
    "volumeShares": 9640426235,
-   "turnover": 699292298413
+   "turnover": 699292298413,
+   "open": 33086.15,
+   "high": 33707.83,
+   "low": 33071.67,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-02"
   },
   {
    "date": "2026-02-23",
    "close": 33773.26,
    "volumeShares": 13167078051,
-   "turnover": 949992767170
+   "turnover": 949992767170,
+   "open": 33663.02,
+   "high": 34212.38,
+   "low": 33663.02,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-02"
   },
   {
    "date": "2026-02-24",
    "close": 34700.82,
    "volumeShares": 13165035947,
-   "turnover": 861808912768
+   "turnover": 861808912768,
+   "open": 34020.71,
+   "high": 34786.42,
+   "low": 33987.51,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-02"
   },
   {
    "date": "2026-02-25",
    "close": 35413.07,
    "volumeShares": 15806158578,
-   "turnover": 1020570870136
+   "turnover": 1020570870136,
+   "open": 34753.31,
+   "high": 35521.54,
+   "low": 34753.31,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-02"
   },
   {
    "date": "2026-02-26",
    "close": 35414.49,
    "volumeShares": 15667310561,
-   "turnover": 1207836722507
+   "turnover": 1207836722507,
+   "open": 35457.76,
+   "high": 35579.34,
+   "low": 35171.52,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-02"
   },
   {
    "date": "2026-03-02",
    "close": 35095.09,
    "volumeShares": 14965963786,
-   "turnover": 1014040137978
+   "turnover": 1014040137978,
+   "open": 35277.48,
+   "high": 35345.72,
+   "low": 34605.36,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-03"
   },
   {
    "date": "2026-03-03",
    "close": 34323.65,
    "volumeShares": 16527604581,
-   "turnover": 1113233319063
+   "turnover": 1113233319063,
+   "open": 35106.22,
+   "high": 35264.59,
+   "low": 34323.65,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-03"
   },
   {
    "date": "2026-03-04",
    "close": 32828.88,
    "volumeShares": 17027132902,
-   "turnover": 1099338575770
+   "turnover": 1099338575770,
+   "open": 34228.75,
+   "high": 34228.75,
+   "low": 32828.88,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-03"
   },
   {
    "date": "2026-03-05",
    "close": 33672.94,
    "volumeShares": 11784121914,
-   "turnover": 793545602327
+   "turnover": 793545602327,
+   "open": 33620.74,
+   "high": 34319.68,
+   "low": 33472.91,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-03"
   },
   {
    "date": "2026-03-06",
    "close": 33599.54,
    "volumeShares": 10206581156,
-   "turnover": 655472934511
+   "turnover": 655472934511,
+   "open": 33483.94,
+   "high": 33829.49,
+   "low": 33322.52,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-03"
   },
   {
    "date": "2026-03-09",
    "close": 32110.42,
    "volumeShares": 14457276951,
-   "turnover": 868304737884
+   "turnover": 868304737884,
+   "open": 32354.61,
+   "high": 32354.61,
+   "low": 31529.36,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-03"
   },
   {
    "date": "2026-03-10",
    "close": 32771.87,
    "volumeShares": 11467681132,
-   "turnover": 728225719000
+   "turnover": 728225719000,
+   "open": 32692.37,
+   "high": 33256.69,
+   "low": 32455.2,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-03"
   },
   {
    "date": "2026-03-11",
    "close": 34114.19,
    "volumeShares": 10994809421,
-   "turnover": 693435834178
+   "turnover": 693435834178,
+   "open": 33128.49,
+   "high": 34218.66,
+   "low": 33128.49,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-03"
   },
   {
    "date": "2026-03-12",
    "close": 33581.86,
    "volumeShares": 12188897294,
-   "turnover": 784007384475
+   "turnover": 784007384475,
+   "open": 33816.15,
+   "high": 34019.48,
+   "low": 33458.64,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-03"
   },
   {
    "date": "2026-03-13",
    "close": 33400.32,
    "volumeShares": 11310370787,
-   "turnover": 752682671944
+   "turnover": 752682671944,
+   "open": 33215.78,
+   "high": 33639.18,
+   "low": 33013.46,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-03"
   },
   {
    "date": "2026-03-16",
    "close": 33342.51,
    "volumeShares": 11002126725,
-   "turnover": 755420348265
+   "turnover": 755420348265,
+   "open": 33541.25,
+   "high": 33765.81,
+   "low": 33278.06,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-03"
   },
   {
    "date": "2026-03-17",
    "close": 33836.57,
    "volumeShares": 11052069276,
-   "turnover": 846176534881
+   "turnover": 846176534881,
+   "open": 33380.84,
+   "high": 34008.7,
+   "low": 33380.84,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-03"
   },
   {
    "date": "2026-03-18",
    "close": 34348.58,
    "volumeShares": 11967644458,
-   "turnover": 924101194833
+   "turnover": 924101194833,
+   "open": 33929.28,
+   "high": 34423.66,
+   "low": 33929.28,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-03"
   },
   {
    "date": "2026-03-19",
    "close": 33689.68,
    "volumeShares": 11805573077,
-   "turnover": 893918756213
+   "turnover": 893918756213,
+   "open": 34279.12,
+   "high": 34279.12,
+   "low": 33663.78,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-03"
   },
   {
    "date": "2026-03-20",
    "close": 33543.88,
    "volumeShares": 12643136708,
-   "turnover": 1004234872968
+   "turnover": 1004234872968,
+   "open": 33719.85,
+   "high": 33989.18,
+   "low": 33379.24,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-03"
   },
   {
    "date": "2026-03-23",
    "close": 32722.5,
    "volumeShares": 11584224639,
-   "turnover": 712578117331
+   "turnover": 712578117331,
+   "open": 33334.0,
+   "high": 33334.0,
+   "low": 32461.09,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-03"
   },
   {
    "date": "2026-03-24",
    "close": 32612.24,
    "volumeShares": 9933946735,
-   "turnover": 690091065536
+   "turnover": 690091065536,
+   "open": 33062.89,
+   "high": 33361.46,
+   "low": 32434.54,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-03"
   },
   {
    "date": "2026-03-25",
    "close": 33439.11,
    "volumeShares": 8730340717,
-   "turnover": 652340765184
+   "turnover": 652340765184,
+   "open": 32725.27,
+   "high": 33705.75,
+   "low": 32725.27,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-03"
   },
   {
    "date": "2026-03-26",
    "close": 33337.62,
    "volumeShares": 9461269146,
-   "turnover": 766599119592
+   "turnover": 766599119592,
+   "open": 33575.6,
+   "high": 33892.56,
+   "low": 33337.62,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-03"
   },
   {
    "date": "2026-03-27",
    "close": 33112.59,
    "volumeShares": 9442000840,
-   "turnover": 658273529008
+   "turnover": 658273529008,
+   "open": 33267.25,
+   "high": 33267.25,
+   "low": 32669.39,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-03"
   },
   {
    "date": "2026-03-30",
    "close": 32518.16,
    "volumeShares": 9871214148,
-   "turnover": 678152191949
+   "turnover": 678152191949,
+   "open": 33009.68,
+   "high": 33009.68,
+   "low": 32326.37,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-03"
   },
   {
    "date": "2026-03-31",
    "close": 31722.99,
    "volumeShares": 12232062739,
-   "turnover": 882453969577
+   "turnover": 882453969577,
+   "open": 32419.0,
+   "high": 32453.38,
+   "low": 31705.99,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-03"
   },
   {
    "date": "2026-04-01",
    "close": 33174.82,
    "volumeShares": 9341757628,
-   "turnover": 652608970719
+   "turnover": 652608970719,
+   "open": 31892.33,
+   "high": 33182.22,
+   "low": 31892.33,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-04"
   },
   {
    "date": "2026-04-02",
    "close": 32572.43,
    "volumeShares": 10200475573,
-   "turnover": 702608705100
+   "turnover": 702608705100,
+   "open": 33218.02,
+   "high": 33497.58,
+   "low": 32516.94,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-04"
   },
   {
    "date": "2026-04-07",
    "close": 33229.82,
    "volumeShares": 8303716897,
-   "turnover": 584692254383
+   "turnover": 584692254383,
+   "open": 32671.52,
+   "high": 33264.22,
+   "low": 32671.52,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-04"
   },
   {
    "date": "2026-04-08",
    "close": 34761.38,
    "volumeShares": 12873431242,
-   "turnover": 894100450046
+   "turnover": 894100450046,
+   "open": 33379.5,
+   "high": 34761.38,
+   "low": 33379.5,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-04"
   },
   {
    "date": "2026-04-09",
    "close": 34861.16,
    "volumeShares": 11946350818,
-   "turnover": 872275954561
+   "turnover": 872275954561,
+   "open": 34779.96,
+   "high": 34884.45,
+   "low": 34617.34,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-04"
   },
   {
    "date": "2026-04-10",
    "close": 35417.83,
    "volumeShares": 12583637569,
-   "turnover": 871808149506
+   "turnover": 871808149506,
+   "open": 34950.87,
+   "high": 35417.83,
+   "low": 34950.87,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-04"
   },
   {
    "date": "2026-04-13",
    "close": 35457.29,
    "volumeShares": 10803404429,
-   "turnover": 805701457540
+   "turnover": 805701457540,
+   "open": 35422.91,
+   "high": 35552.49,
+   "low": 35261.73,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-04"
   },
   {
    "date": "2026-04-14",
    "close": 36296.12,
    "volumeShares": 13673749935,
-   "turnover": 1017277556839
+   "turnover": 1017277556839,
+   "open": 35584.09,
+   "high": 36341.44,
+   "low": 35584.09,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-04"
   },
   {
    "date": "2026-04-15",
    "close": 36722.14,
    "volumeShares": 13942183786,
-   "turnover": 1025905609552
+   "turnover": 1025905609552,
+   "open": 36369.11,
+   "high": 37064.16,
+   "low": 36369.11,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-04"
   },
   {
    "date": "2026-04-16",
    "close": 37132.02,
    "volumeShares": 13029813066,
-   "turnover": 927314900440
+   "turnover": 927314900440,
+   "open": 36759.53,
+   "high": 37135.55,
+   "low": 36751.09,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-04"
   },
   {
    "date": "2026-04-17",
    "close": 36804.34,
    "volumeShares": 13629149036,
-   "turnover": 985525733386
+   "turnover": 985525733386,
+   "open": 37145.66,
+   "high": 37145.66,
+   "low": 36776.28,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-04"
   },
   {
    "date": "2026-04-20",
    "close": 36958.8,
    "volumeShares": 13563808775,
-   "turnover": 960963966853
+   "turnover": 960963966853,
+   "open": 36850.24,
+   "high": 37344.5,
+   "low": 36850.24,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-04"
   },
   {
    "date": "2026-04-21",
    "close": 37605.11,
    "volumeShares": 13267924991,
-   "turnover": 1021704705351
+   "turnover": 1021704705351,
+   "open": 37051.25,
+   "high": 37781.83,
+   "low": 37051.25,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-04"
   },
   {
    "date": "2026-04-22",
    "close": 37878.47,
    "volumeShares": 13042520832,
-   "turnover": 979876044142
+   "turnover": 979876044142,
+   "open": 37627.2,
+   "high": 38096.88,
+   "low": 37623.38,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-04"
   },
   {
    "date": "2026-04-23",
    "close": 37714.15,
    "volumeShares": 18953441032,
-   "turnover": 1460103003620
+   "turnover": 1460103003620,
+   "open": 37971.69,
+   "high": 38921.95,
+   "low": 37164.44,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-04"
   },
   {
    "date": "2026-04-24",
    "close": 38932.4,
    "volumeShares": 12886151833,
-   "turnover": 1081153827550
+   "turnover": 1081153827550,
+   "open": 37862.65,
+   "high": 38989.94,
+   "low": 37862.65,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-04"
   },
   {
    "date": "2026-04-27",
    "close": 39616.63,
    "volumeShares": 14212315987,
-   "turnover": 1248027623513
+   "turnover": 1248027623513,
+   "open": 39858.19,
+   "high": 40194.92,
+   "low": 39607.74,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-04"
   },
   {
    "date": "2026-04-28",
    "close": 39521.73,
    "volumeShares": 10641033425,
-   "turnover": 1057488155712
+   "turnover": 1057488155712,
+   "open": 39531.93,
+   "high": 40101.23,
+   "low": 39521.73,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-04"
   },
   {
    "date": "2026-04-29",
    "close": 39303.5,
    "volumeShares": 10197192638,
-   "turnover": 915272695535
+   "turnover": 915272695535,
+   "open": 39176.24,
+   "high": 39548.18,
+   "low": 38896.3,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-04"
   },
   {
    "date": "2026-04-30",
    "close": 38926.63,
    "volumeShares": 11446952929,
-   "turnover": 1074901891496
+   "turnover": 1074901891496,
+   "open": 39571.46,
+   "high": 39848.22,
+   "low": 38926.63,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-04"
   },
   {
    "date": "2026-05-04",
    "close": 40705.14,
    "volumeShares": 12395796663,
-   "turnover": 1051315643566
+   "turnover": 1051315643566,
+   "open": 39228.39,
+   "high": 40755.52,
+   "low": 39228.39,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-05"
   },
   {
    "date": "2026-05-05",
    "close": 40769.29,
    "volumeShares": 12853494887,
-   "turnover": 1049334722789
+   "turnover": 1049334722789,
+   "open": 40708.4,
+   "high": 40885.05,
+   "low": 40522.78,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-05"
   },
   {
    "date": "2026-05-06",
    "close": 41138.85,
    "volumeShares": 16678201403,
-   "turnover": 1524012557672
+   "turnover": 1524012557672,
+   "open": 40983.04,
+   "high": 41575.84,
+   "low": 40616.28,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-05"
   },
   {
    "date": "2026-05-07",
    "close": 41933.78,
    "volumeShares": 15231110299,
-   "turnover": 1246902674041
+   "turnover": 1246902674041,
+   "open": 41259.96,
+   "high": 42156.06,
+   "low": 41259.96,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-05"
   },
   {
    "date": "2026-05-08",
    "close": 41603.94,
    "volumeShares": 15497124214,
-   "turnover": 1305390328230
+   "turnover": 1305390328230,
+   "open": 41886.03,
+   "high": 42038.6,
+   "low": 41132.25,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-05"
   },
   {
    "date": "2026-05-11",
    "close": 41790.06,
    "volumeShares": 13141091504,
-   "turnover": 1170487539244
+   "turnover": 1170487539244,
+   "open": 41714.0,
+   "high": 42021.78,
+   "low": 41529.25,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-05"
   },
   {
    "date": "2026-05-12",
    "close": 41898.32,
    "volumeShares": 19487297206,
-   "turnover": 1446228503722
+   "turnover": 1446228503722,
+   "open": 41880.66,
+   "high": 42253.42,
+   "low": 41471.57,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-05"
   },
   {
    "date": "2026-05-13",
    "close": 41374.5,
    "volumeShares": 18632210693,
-   "turnover": 1265792083975
+   "turnover": 1265792083975,
+   "open": 41795.92,
+   "high": 41795.92,
+   "low": 41014.53,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-05"
   },
   {
    "date": "2026-05-14",
    "close": 41751.75,
    "volumeShares": 14422244219,
-   "turnover": 1275384785248
+   "turnover": 1275384785248,
+   "open": 41496.23,
+   "high": 42205.62,
+   "low": 41496.23,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-05"
   },
   {
    "date": "2026-05-15",
    "close": 41172.36,
    "volumeShares": 17355987461,
-   "turnover": 1374865492241
+   "turnover": 1374865492241,
+   "open": 41830.42,
+   "high": 42408.66,
+   "low": 41016.73,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-05"
   },
   {
    "date": "2026-05-18",
    "close": 40891.82,
    "volumeShares": 13753749982,
-   "turnover": 1042046645948
+   "turnover": 1042046645948,
+   "open": 41095.82,
+   "high": 41095.82,
+   "low": 40170.17,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-05"
   },
   {
    "date": "2026-05-19",
    "close": 40175.56,
    "volumeShares": 13603142233,
-   "turnover": 1151219413754
+   "turnover": 1151219413754,
+   "open": 40883.42,
+   "high": 40951.56,
+   "low": 40168.51,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-05"
   },
   {
    "date": "2026-05-20",
    "close": 40020.82,
    "volumeShares": 11825319302,
-   "turnover": 1027552700623
+   "turnover": 1027552700623,
+   "open": 40204.16,
+   "high": 40439.04,
+   "low": 39967.08,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-05"
   },
   {
    "date": "2026-05-21",
    "close": 41368.21,
    "volumeShares": 12662318814,
-   "turnover": 1047623792398
+   "turnover": 1047623792398,
+   "open": 40263.18,
+   "high": 41606.91,
+   "low": 40263.18,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-05"
   },
   {
    "date": "2026-05-22",
    "close": 42267.97,
    "volumeShares": 14518650616,
-   "turnover": 1236888820897
+   "turnover": 1236888820897,
+   "open": 41447.92,
+   "high": 42357.6,
+   "low": 41447.92,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-05"
   },
   {
    "date": "2026-05-25",
    "close": 43644.4,
    "volumeShares": 16726165336,
-   "turnover": 1352710348031
+   "turnover": 1352710348031,
+   "open": 42667.87,
+   "high": 43645.78,
+   "low": 42667.87,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-05"
   },
   {
    "date": "2026-05-26",
    "close": 43525.37,
    "volumeShares": 17964690191,
-   "turnover": 1549710749032
+   "turnover": 1549710749032,
+   "open": 43708.89,
+   "high": 44097.63,
+   "low": 43349.77,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-05"
   },
   {
    "date": "2026-05-27",
    "close": 44256.8,
    "volumeShares": 18565348678,
-   "turnover": 1630077580758
+   "turnover": 1630077580758,
+   "open": 43842.26,
+   "high": 44818.25,
+   "low": 43842.26,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-05"
   },
   {
    "date": "2026-05-28",
    "close": 43636.44,
    "volumeShares": 19686100251,
-   "turnover": 1670718874089
+   "turnover": 1670718874089,
+   "open": 44240.8,
+   "high": 44954.09,
+   "low": 43236.36,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-05"
   },
   {
    "date": "2026-05-29",
    "close": 44732.94,
    "volumeShares": 19561019045,
-   "turnover": 1916952445914
+   "turnover": 1916952445914,
+   "open": 43815.48,
+   "high": 44933.95,
+   "low": 43815.48,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-05"
   },
   {
    "date": "2026-06-01",
    "close": 45337.91,
    "volumeShares": 17539429740,
-   "turnover": 1611133989740
+   "turnover": 1611133989740,
+   "open": 44872.82,
+   "high": 45931.1,
+   "low": 44872.82,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-06"
   },
   {
    "date": "2026-06-02",
    "close": 45557.31,
    "volumeShares": 19264949123,
-   "turnover": 1696398095158
+   "turnover": 1696398095158,
+   "open": 45388.93,
+   "high": 45915.92,
+   "low": 44869.38,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-06"
   },
   {
    "date": "2026-06-03",
    "close": 46459.16,
    "volumeShares": 18516900056,
-   "turnover": 1517535663789
+   "turnover": 1517535663789,
+   "open": 45660.46,
+   "high": 46552.16,
+   "low": 45660.46,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-06"
   },
   {
    "date": "2026-06-04",
    "close": 45677.46,
    "volumeShares": 16812445952,
-   "turnover": 1325597743625
+   "turnover": 1325597743625,
+   "open": 46364.07,
+   "high": 46364.07,
+   "low": 45677.46,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-06"
   },
   {
    "date": "2026-06-05",
    "close": 45070.94,
    "volumeShares": 16019783711,
-   "turnover": 1319821926499
+   "turnover": 1319821926499,
+   "open": 45619.82,
+   "high": 45619.82,
+   "low": 44209.53,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-06"
   },
   {
    "date": "2026-06-08",
    "close": 43502.78,
    "volumeShares": 14641525700,
-   "turnover": 1216574603939
+   "turnover": 1216574603939,
+   "open": 44507.49,
+   "high": 44507.49,
+   "low": 42376.86,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-06"
   },
   {
    "date": "2026-06-09",
    "close": 44704.44,
    "volumeShares": 14106451926,
-   "turnover": 1224062987846
+   "turnover": 1224062987846,
+   "open": 43687.62,
+   "high": 44821.71,
+   "low": 43687.62,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-06"
   },
   {
    "date": "2026-06-10",
    "close": 43225.54,
    "volumeShares": 15773244263,
-   "turnover": 1424069567256
+   "turnover": 1424069567256,
+   "open": 44581.45,
+   "high": 44676.49,
+   "low": 43225.54,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-06"
   },
   {
    "date": "2026-06-11",
    "close": 43149.46,
    "volumeShares": 14433302867,
-   "turnover": 1338516691099
+   "turnover": 1338516691099,
+   "open": 43172.21,
+   "high": 43463.03,
+   "low": 42006.39,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-06"
   },
   {
    "date": "2026-06-12",
    "close": 44169.04,
    "volumeShares": 12336471343,
-   "turnover": 1169186958350
+   "turnover": 1169186958350,
+   "open": 43587.63,
+   "high": 44798.88,
+   "low": 43587.63,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-06"
   },
   {
    "date": "2026-06-15",
    "close": 45396.99,
    "volumeShares": 12695045659,
-   "turnover": 1115744351199
+   "turnover": 1115744351199,
+   "open": 44447.87,
+   "high": 45483.63,
+   "low": 44447.87,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-06"
   },
   {
    "date": "2026-06-16",
    "close": 45809.19,
    "volumeShares": 12388176269,
-   "turnover": 1262185518120
+   "turnover": 1262185518120,
+   "open": 45500.08,
+   "high": 45809.19,
+   "low": 45266.34,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-06"
   },
   {
    "date": "2026-06-17",
    "close": 45877.39,
    "volumeShares": 12227191968,
-   "turnover": 1154595951473
+   "turnover": 1154595951473,
+   "open": 45685.27,
+   "high": 45877.39,
+   "low": 45159.51,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-06"
   },
   {
    "date": "2026-06-18",
    "close": 46465.2,
    "volumeShares": 16336544104,
-   "turnover": 1606195402305
+   "turnover": 1606195402305,
+   "open": 45972.26,
+   "high": 46565.7,
+   "low": 45972.26,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-06"
   },
   {
    "date": "2026-06-22",
    "close": 47741.51,
    "volumeShares": 15727229822,
-   "turnover": 1515817959773
+   "turnover": 1515817959773,
+   "open": 46679.57,
+   "high": 47871.19,
+   "low": 46679.57,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-06"
   },
   {
    "date": "2026-06-23",
    "close": 47100.65,
    "volumeShares": 16666417405,
-   "turnover": 1672355337665
+   "turnover": 1672355337665,
+   "open": 47795.09,
+   "high": 48218.87,
+   "low": 47100.65,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-06"
   },
   {
    "date": "2026-06-24",
    "close": 46043.6,
    "volumeShares": 16786237802,
-   "turnover": 1539046268153
+   "turnover": 1539046268153,
+   "open": 46909.98,
+   "high": 46909.98,
+   "low": 45819.71,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-06"
   },
   {
    "date": "2026-06-25",
    "close": 46255.26,
    "volumeShares": 13456150105,
-   "turnover": 1368076901597
+   "turnover": 1368076901597,
+   "open": 46339.68,
+   "high": 46785.45,
+   "low": 46048.7,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-06"
   },
   {
    "date": "2026-06-26",
    "close": 44571.76,
    "volumeShares": 16709688079,
-   "turnover": 1672832488417
+   "turnover": 1672832488417,
+   "open": 46188.6,
+   "high": 46188.6,
+   "low": 44454.22,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-06"
   },
   {
    "date": "2026-06-29",
    "close": 44999.9,
    "volumeShares": 11210546174,
-   "turnover": 1045439448015
+   "turnover": 1045439448015,
+   "open": 44594.81,
+   "high": 45521.63,
+   "low": 44594.81,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-06"
   },
   {
    "date": "2026-06-30",
    "close": 46125.91,
    "volumeShares": 13140347237,
-   "turnover": 1266062228020
+   "turnover": 1266062228020,
+   "open": 45165.8,
+   "high": 46637.86,
+   "low": 45165.8,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-06"
   },
   {
    "date": "2026-07-01",
    "close": 47018.99,
    "volumeShares": 14683404939,
-   "turnover": 1367817795171
+   "turnover": 1367817795171,
+   "open": 46234.7,
+   "high": 47293.1,
+   "low": 46234.7,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-07"
   },
   {
    "date": "2026-07-02",
    "close": 46744.16,
    "volumeShares": 11740053658,
-   "turnover": 1083583417368
+   "turnover": 1083583417368,
+   "open": 46833.89,
+   "high": 46910.31,
+   "low": 45981.89,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-07"
   },
   {
    "date": "2026-07-03",
    "close": 46780.62,
    "volumeShares": 12189040098,
-   "turnover": 1078028137102
+   "turnover": 1078028137102,
+   "open": 46545.14,
+   "high": 46948.83,
+   "low": 45880.69,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-07"
   },
   {
    "date": "2026-07-06",
    "close": 46556.39,
    "volumeShares": 12910602003,
-   "turnover": 1064431906064
+   "turnover": 1064431906064,
+   "open": 46897.18,
+   "high": 47395.3,
+   "low": 46431.38,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-07"
   },
   {
    "date": "2026-07-07",
    "close": 45479.11,
    "volumeShares": 15447467314,
-   "turnover": 1228119421876
+   "turnover": 1228119421876,
+   "open": 46537.34,
+   "high": 46967.04,
+   "low": 45432.02,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-07"
   },
   {
    "date": "2026-07-08",
    "close": 45734.41,
    "volumeShares": 11331191739,
-   "turnover": 1004560446696
+   "turnover": 1004560446696,
+   "open": 45524.69,
+   "high": 45837.12,
+   "low": 45036.64,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-07"
   },
   {
    "date": "2026-07-09",
    "close": 45354.61,
    "volumeShares": 10483502597,
-   "turnover": 996789429935
+   "turnover": 996789429935,
+   "open": 45805.62,
+   "high": 46064.06,
+   "low": 45352.41,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-07"
   },
   {
    "date": "2026-07-13",
    "close": 45380.52,
    "volumeShares": 11168410368,
-   "turnover": 1067662107060
+   "turnover": 1067662107060,
+   "open": 45500.32,
+   "high": 46330.91,
+   "low": 45272.9,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-07"
   },
   {
    "date": "2026-07-14",
    "close": 44737.95,
    "volumeShares": 15548656718,
-   "turnover": 1245206538568
+   "turnover": 1245206538568,
+   "open": 45364.4,
+   "high": 45364.4,
+   "low": 43654.04,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-07"
   },
   {
    "date": "2026-07-15",
    "close": 45631.59,
    "volumeShares": 10421924556,
-   "turnover": 1024385500649
+   "turnover": 1024385500649,
+   "open": 44850.69,
+   "high": 45881.91,
+   "low": 44850.69,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-07"
   },
   {
    "date": "2026-07-16",
    "close": 45624.98,
    "volumeShares": 10374680186,
-   "turnover": 933180942503
+   "turnover": 933180942503,
+   "open": 45511.98,
+   "high": 45855.02,
+   "low": 44970.64,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-07"
   },
   {
    "date": "2026-07-17",
    "close": 42671.27,
    "volumeShares": 18244071063,
-   "turnover": 1333156652944
+   "turnover": 1333156652944,
+   "open": 45234.08,
+   "high": 45234.08,
+   "low": 42671.27,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-07"
   },
   {
    "date": "2026-07-20",
    "close": 42449.7,
    "volumeShares": 12566601514,
-   "turnover": 1041457434398
+   "turnover": 1041457434398,
+   "open": 42793.15,
+   "high": 43084.51,
+   "low": 41967.75,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-07"
   },
   {
    "date": "2026-07-21",
    "close": 44232.87,
    "volumeShares": 10050212116,
-   "turnover": 866251695004
+   "turnover": 866251695004,
+   "open": 42566.93,
+   "high": 44232.87,
+   "low": 42566.93,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-07"
   },
   {
    "date": "2026-07-22",
    "close": 44825.78,
    "volumeShares": 11296458003,
-   "turnover": 1025958396323
+   "turnover": 1025958396323,
+   "open": 44513.75,
+   "high": 45323.75,
+   "low": 44513.75,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-07"
   },
   {
    "date": "2026-07-23",
    "close": 44850.81,
    "volumeShares": 9701104103,
-   "turnover": 930612067733
+   "turnover": 930612067733,
+   "open": 44899.04,
+   "high": 45089.82,
+   "low": 44340.76,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-07"
   },
   {
    "date": "2026-07-24",
    "close": 43654.84,
    "volumeShares": 9573393565,
-   "turnover": 827129512226
+   "turnover": 827129512226,
+   "open": 44769.39,
+   "high": 44769.39,
+   "low": 43607.4,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-07"
   },
   {
    "date": "2026-07-27",
    "close": 43634.19,
    "volumeShares": 8980078815,
-   "turnover": 747647200740
+   "turnover": 747647200740,
+   "open": 43585.92,
+   "high": 43686.15,
+   "low": 42969.48,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-07"
   },
   {
    "date": "2026-07-28",
    "close": 41603.36,
    "volumeShares": 12544360257,
-   "turnover": 872574999972
+   "turnover": 872574999972,
+   "open": 43221.93,
+   "high": 43221.93,
+   "low": 41565.0,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-07"
   },
   {
    "date": "2026-07-29",
    "close": 40039.18,
    "volumeShares": 17045019383,
-   "turnover": 1149185294964
+   "turnover": 1149185294964,
+   "open": 41491.48,
+   "high": 41698.39,
+   "low": 39384.85,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-07"
   },
   {
    "date": "2026-07-30",
    "close": 39933.3,
    "volumeShares": 13692579233,
-   "turnover": 1146937829185
+   "turnover": 1146937829185,
+   "open": 40048.94,
+   "high": 41155.42,
+   "low": 39404.65,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-07"
   },
   {
    "date": "2026-07-31",
    "close": 43119.75,
    "volumeShares": 13813496579,
-   "turnover": 887732405136
+   "turnover": 887732405136,
+   "open": 41610.41,
+   "high": 43214.36,
+   "low": 41610.41,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-07"
   },
   {
    "date": "2026-08-03",
    "close": 43386.41,
    "volumeShares": 11427047935,
-   "turnover": 885506043091
+   "turnover": 885506043091,
+   "open": 42780.42,
+   "high": 43784.19,
+   "low": 42780.42,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-08"
   },
   {
    "date": "2026-08-04",
    "close": 43360.66,
    "volumeShares": 11340636777,
-   "turnover": 1087045875836
+   "turnover": 1087045875836,
+   "open": 43092.49,
+   "high": 43912.77,
+   "low": 42895.81,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-08"
   },
   {
    "date": "2026-08-05",
    "close": 44611.6,
    "volumeShares": 13207451811,
-   "turnover": 1200212510521
+   "turnover": 1200212510521,
+   "open": 43809.83,
+   "high": 44980.31,
+   "low": 43809.83,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-08"
   },
   {
    "date": "2026-08-06",
    "close": 44396.7,
    "volumeShares": 10650583944,
-   "turnover": 974054973424
+   "turnover": 974054973424,
+   "open": 44487.94,
+   "high": 44601.24,
+   "low": 44024.32,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-08"
   },
   {
    "date": "2026-08-07",
    "close": 44225.91,
    "volumeShares": 9376069669,
-   "turnover": 850815189087
+   "turnover": 850815189087,
+   "open": 44450.19,
+   "high": 44827.13,
+   "low": 43941.56,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-08"
   },
   {
    "date": "2026-08-10",
    "close": 44928.76,
    "volumeShares": 10238975923,
-   "turnover": 880440723750
+   "turnover": 880440723750,
+   "open": 44540.71,
+   "high": 45219.4,
+   "low": 44540.71,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-08"
   },
   {
    "date": "2026-08-11",
    "close": 45120.72,
    "volumeShares": 9740372114,
-   "turnover": 902052207533
+   "turnover": 902052207533,
+   "open": 44883.9,
+   "high": 45195.41,
+   "low": 44652.06,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-08"
   },
   {
    "date": "2026-08-12",
    "close": 45518.07,
    "volumeShares": 9972596202,
-   "turnover": 892659784922
+   "turnover": 892659784922,
+   "open": 45175.7,
+   "high": 45529.48,
+   "low": 45175.7,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-08"
   },
   {
    "date": "2026-08-13",
    "close": 46021.48,
    "volumeShares": 11492166298,
-   "turnover": 1104024642159
+   "turnover": 1104024642159,
+   "open": 45676.54,
+   "high": 46216.41,
+   "low": 45676.54,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-08"
   },
   {
    "date": "2026-08-14",
    "close": 45811.01,
    "volumeShares": 11975502093,
-   "turnover": 1109746702006
+   "turnover": 1109746702006,
+   "open": 46103.81,
+   "high": 46402.6,
+   "low": 45798.31,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-08"
   },
   {
    "date": "2026-08-17",
    "close": 45857.27,
    "volumeShares": 10616088292,
-   "turnover": 981055134845
+   "turnover": 981055134845,
+   "open": 45841.17,
+   "high": 46189.3,
+   "low": 45765.07,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-08"
   },
   {
    "date": "2026-08-18",
    "close": 45308.68,
    "volumeShares": 10333808272,
-   "turnover": 1007881760816
+   "turnover": 1007881760816,
+   "open": 45922.4,
+   "high": 46064.09,
+   "low": 45225.42,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-08"
   },
   {
    "date": "2026-08-19",
    "close": 44719.35,
    "volumeShares": 10230116335,
-   "turnover": 890269743542
+   "turnover": 890269743542,
+   "open": 45071.34,
+   "high": 45071.34,
+   "low": 44308.71,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-08"
   },
   {
    "date": "2026-08-20",
    "close": 44933.74,
    "volumeShares": 9068926422,
-   "turnover": 834412514041
+   "turnover": 834412514041,
+   "open": 44942.01,
+   "high": 45160.05,
+   "low": 44446.36,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-08"
   },
   {
    "date": "2026-08-21",
    "close": 45224.29,
    "volumeShares": 8208832354,
-   "turnover": 754905335886
+   "turnover": 754905335886,
+   "open": 44923.34,
+   "high": 45254.84,
+   "low": 44583.87,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-08"
   },
   {
    "date": "2026-08-24",
    "close": 44762.32,
    "volumeShares": 8082548083,
-   "turnover": 656280679689
+   "turnover": 656280679689,
+   "open": 45240.3,
+   "high": 45362.3,
+   "low": 44761.88,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-08"
   },
   {
    "date": "2026-08-25",
    "close": 45169.46,
    "volumeShares": 8831346453,
-   "turnover": 724258445490
+   "turnover": 724258445490,
+   "open": 44728.36,
+   "high": 45169.46,
+   "low": 44210.31,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-08"
   },
   {
    "date": "2026-08-26",
    "close": 45832.62,
    "volumeShares": 9809666418,
-   "turnover": 843092483357
+   "turnover": 843092483357,
+   "open": 45157.64,
+   "high": 45878.39,
+   "low": 44925.84,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-08"
   },
   {
    "date": "2026-08-27",
    "close": 45975.22,
    "volumeShares": 10576672265,
-   "turnover": 967466055186
+   "turnover": 967466055186,
+   "open": 45890.18,
+   "high": 46401.78,
+   "low": 45890.18,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-08"
   },
   {
    "date": "2026-08-28",
    "close": 46331.45,
    "volumeShares": 11093847809,
-   "turnover": 1068985392591
+   "turnover": 1068985392591,
+   "open": 46070.83,
+   "high": 46574.52,
+   "low": 46070.83,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-08"
   },
   {
    "date": "2026-08-31",
    "close": 46128.47,
    "volumeShares": 13539824225,
-   "turnover": 1289228143090
+   "turnover": 1289228143090,
+   "open": 46224.69,
+   "high": 46224.69,
+   "low": 45450.21,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-08"
   },
   {
    "date": "2026-09-01",
    "close": 46948.72,
    "volumeShares": 13000849196,
-   "turnover": 1187571567117
+   "turnover": 1187571567117,
+   "open": 46177.11,
+   "high": 46948.72,
+   "low": 46081.11,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-09"
   },
   {
    "date": "2026-09-02",
    "close": 46164.72,
    "volumeShares": 10824863832,
-   "turnover": 976499979054
+   "turnover": 976499979054,
+   "open": 46901.32,
+   "high": 46946.6,
+   "low": 46164.72,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-09"
   },
   {
    "date": "2026-09-03",
    "close": 45857.66,
    "volumeShares": 11201667577,
-   "turnover": 993261606190
+   "turnover": 993261606190,
+   "open": 46325.48,
+   "high": 46517.45,
+   "low": 45839.36,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-09"
   },
   {
    "date": "2026-09-04",
    "close": 46551.13,
    "volumeShares": 9267046831,
-   "turnover": 858244966564
+   "turnover": 858244966564,
+   "open": 45991.28,
+   "high": 46620.96,
+   "low": 45966.86,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-09"
   },
   {
    "date": "2026-09-07",
    "close": 47326.27,
    "volumeShares": 11024654794,
-   "turnover": 997944843239
+   "turnover": 997944843239,
+   "open": 46724.0,
+   "high": 47429.58,
+   "low": 46724.0,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-09"
   },
   {
    "date": "2026-09-08",
    "close": 47105.78,
    "volumeShares": 9521469130,
-   "turnover": 922658079092
+   "turnover": 922658079092,
+   "open": 47335.24,
+   "high": 47578.24,
+   "low": 47023.73,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-09"
   },
   {
    "date": "2026-09-09",
    "close": 47183.36,
    "volumeShares": 9258080220,
-   "turnover": 815976678108
+   "turnover": 815976678108,
+   "open": 47142.74,
+   "high": 47548.26,
+   "low": 47060.78,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-09"
   },
   {
    "date": "2026-09-10",
    "close": 46940.49,
    "volumeShares": 8675764818,
-   "turnover": 750742811639
+   "turnover": 750742811639,
+   "open": 47130.96,
+   "high": 47130.96,
+   "low": 46573.47,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-09"
   },
   {
    "date": "2026-09-11",
    "close": 46184.85,
    "volumeShares": 10111607761,
-   "turnover": 762245189934
+   "turnover": 762245189934,
+   "open": 46651.21,
+   "high": 46651.21,
+   "low": 45942.44,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-09"
   },
   {
    "date": "2026-09-14",
    "close": 45862.52,
    "volumeShares": 8822022033,
-   "turnover": 665316266033
+   "turnover": 665316266033,
+   "open": 46010.74,
+   "high": 46050.24,
+   "low": 45398.43,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-09"
   },
   {
    "date": "2026-09-15",
    "close": 45511.49,
    "volumeShares": 8228715551,
-   "turnover": 634706804618
+   "turnover": 634706804618,
+   "open": 45847.27,
+   "high": 46009.85,
+   "low": 45491.97,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-09"
   },
   {
    "date": "2026-09-16",
    "close": 45848.9,
    "volumeShares": 8352607880,
-   "turnover": 675969528562
+   "turnover": 675969528562,
+   "open": 45546.56,
+   "high": 46077.82,
+   "low": 45546.56,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-09"
   },
   {
    "date": "2026-09-17",
    "close": 46288.0,
    "volumeShares": 10710347398,
-   "turnover": 866619179411
+   "turnover": 866619179411,
+   "open": 45936.11,
+   "high": 46874.84,
+   "low": 45936.11,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-09"
   },
   {
    "date": "2026-09-18",
    "close": 47180.75,
    "volumeShares": 12052158761,
-   "turnover": 1142321910407
+   "turnover": 1142321910407,
+   "open": 46449.56,
+   "high": 47180.75,
+   "low": 46449.56,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-09"
   },
   {
    "date": "2026-09-21",
    "close": 47718.84,
    "volumeShares": 10478763517,
-   "turnover": 866817533778
+   "turnover": 866817533778,
+   "open": 47207.3,
+   "high": 47750.98,
+   "low": 47207.3,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-09"
   },
   {
    "date": "2026-09-22",
    "close": 47800.17,
    "volumeShares": 13191583700,
-   "turnover": 1078776313348
+   "turnover": 1078776313348,
+   "open": 47981.04,
+   "high": 48601.53,
+   "low": 47800.17,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-09"
   },
   {
    "date": "2026-09-23",
    "close": 48157.29,
    "volumeShares": 10473893046,
-   "turnover": 894650683140
+   "turnover": 894650683140,
+   "open": 47894.77,
+   "high": 48341.56,
+   "low": 47894.77,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-09"
   },
   {
    "date": "2026-09-24",
    "close": 48024.6,
    "volumeShares": 8626109510,
-   "turnover": 775591428171
+   "turnover": 775591428171,
+   "open": 48075.39,
+   "high": 48117.54,
+   "low": 47754.72,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-09"
   },
   {
    "date": "2026-09-29",
    "close": 47631.96,
    "volumeShares": 9672871036,
-   "turnover": 836144707733
+   "turnover": 836144707733,
+   "open": 47873.89,
+   "high": 48045.13,
+   "low": 47573.09,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-09"
   },
   {
    "date": "2026-09-30",
    "close": 47940.13,
    "volumeShares": 10656764192,
-   "turnover": 921492702613
+   "turnover": 921492702613,
+   "open": 47767.49,
+   "high": 48379.71,
+   "low": 47767.49,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-09"
   },
   {
    "date": "2026-10-01",
    "close": 48353.49,
    "volumeShares": 10691867330,
-   "turnover": 874046252416
+   "turnover": 874046252416,
+   "open": 47961.98,
+   "high": 48353.49,
+   "low": 47893.42,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-10"
   },
   {
    "date": "2026-10-02",
    "close": 48475.74,
    "volumeShares": 11017717304,
-   "turnover": 938222196327
+   "turnover": 938222196327,
+   "open": 48390.65,
+   "high": 48491.62,
+   "low": 48205.81,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-10"
   },
   {
    "date": "2026-10-05",
    "close": 49712.04,
    "volumeShares": 14490437804,
-   "turnover": 1211041395113
+   "turnover": 1211041395113,
+   "open": 48574.95,
+   "high": 49770.66,
+   "low": 48574.95,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-10"
   },
   {
    "date": "2026-10-06",
    "close": 49822.55,
    "volumeShares": 10889677530,
-   "turnover": 1026204771139
+   "turnover": 1026204771139,
+   "open": 49736.37,
+   "high": 49968.92,
+   "low": 49479.69,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-10"
   },
   {
    "date": "2026-10-07",
    "close": 49806.37,
    "volumeShares": 10357959027,
-   "turnover": 986280041197
+   "turnover": 986280041197,
+   "open": 49857.32,
+   "high": 49966.89,
+   "low": 49567.52,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-10"
   },
   {
    "date": "2026-10-08",
    "close": 49313.44,
    "volumeShares": 10437288727,
-   "turnover": 924509097873
+   "turnover": 924509097873,
+   "open": 49783.06,
+   "high": 49783.06,
+   "low": 49189.77,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-10"
   },
   {
    "date": "2026-10-12",
    "close": 49301.96,
    "volumeShares": 10868236326,
-   "turnover": 894521928358
+   "turnover": 894521928358,
+   "open": 49272.08,
+   "high": 49412.9,
+   "low": 48768.82,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-10"
   },
   {
    "date": "2026-10-13",
    "close": 48341.31,
    "volumeShares": 14853895648,
-   "turnover": 1201861264942
+   "turnover": 1201861264942,
+   "open": 49126.27,
+   "high": 49126.27,
+   "low": 48066.36,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-10"
   },
   {
    "date": "2026-10-14",
    "close": 48625.83,
    "volumeShares": 11376256711,
-   "turnover": 978137416296
+   "turnover": 978137416296,
+   "open": 48382.64,
+   "high": 49059.12,
+   "low": 48382.64,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-10"
   },
   {
    "date": "2026-10-15",
    "close": 46969.87,
    "volumeShares": 18709108648,
-   "turnover": 1435755219704
+   "turnover": 1435755219704,
+   "open": 48382.75,
+   "high": 48382.75,
+   "low": 46795.38,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-10"
   },
   {
    "date": "2026-10-16",
    "close": 47111.26,
    "volumeShares": 11820630612,
-   "turnover": 993814830090
+   "turnover": 993814830090,
+   "open": 46995.03,
+   "high": 47520.6,
+   "low": 46995.03,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-10"
   },
   {
    "date": "2026-10-19",
    "close": 46822.08,
    "volumeShares": 12253221834,
-   "turnover": 866711859964
+   "turnover": 866711859964,
+   "open": 46844.64,
+   "high": 46844.64,
+   "low": 46170.0,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-10"
   },
   {
    "date": "2026-10-20",
    "close": 46292.93,
    "volumeShares": 11317471077,
-   "turnover": 802947441658
+   "turnover": 802947441658,
+   "open": 46712.57,
+   "high": 46967.91,
+   "low": 46163.03,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-10"
   },
   {
    "date": "2026-10-21",
    "close": 46887.77,
    "volumeShares": 10565743301,
-   "turnover": 874614166736
+   "turnover": 874614166736,
+   "open": 46454.33,
+   "high": 47254.93,
+   "low": 46454.33,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-10"
   },
   {
    "date": "2026-10-22",
    "close": 46041.43,
    "volumeShares": 11999249506,
-   "turnover": 933437473560
+   "turnover": 933437473560,
+   "open": 46942.75,
+   "high": 47332.18,
+   "low": 46041.43,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-10"
   },
   {
    "date": "2026-10-27",
    "close": 46096.23,
    "volumeShares": 11786032535,
-   "turnover": 1031683538938
+   "turnover": 1031683538938,
+   "open": 46211.2,
+   "high": 46585.45,
+   "low": 45676.67,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-10"
   },
   {
    "date": "2026-10-28",
    "close": 47035.58,
    "volumeShares": 9000687119,
-   "turnover": 750340536882
+   "turnover": 750340536882,
+   "open": 46402.79,
+   "high": 47060.46,
+   "low": 46402.79,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-10"
   },
   {
    "date": "2026-10-29",
    "close": 46368.33,
    "volumeShares": 10121315552,
-   "turnover": 823812748529
+   "turnover": 823812748529,
+   "open": 47014.87,
+   "high": 47015.45,
+   "low": 46055.07,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-10"
   },
   {
    "date": "2026-10-30",
    "close": 45211.83,
    "volumeShares": 13112939113,
-   "turnover": 939605267660
+   "turnover": 939605267660,
+   "open": 46139.79,
+   "high": 46139.79,
+   "low": 44726.26,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-10"
   },
   {
    "date": "2026-11-02",
    "close": 44920.14,
    "volumeShares": 10422514115,
-   "turnover": 799687507911
+   "turnover": 799687507911,
+   "open": 45034.53,
+   "high": 45156.17,
+   "low": 44399.1,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-11"
   },
   {
    "date": "2026-11-03",
    "close": 43307.54,
    "volumeShares": 15218510001,
-   "turnover": 1002035660990
+   "turnover": 1002035660990,
+   "open": 44481.59,
+   "high": 44614.64,
+   "low": 43191.58,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-11"
   },
   {
    "date": "2026-11-04",
    "close": 42948.91,
    "volumeShares": 15601136570,
-   "turnover": 1176930442854
+   "turnover": 1176930442854,
+   "open": 43449.45,
+   "high": 43741.54,
+   "low": 41855.82,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-11"
   },
   {
    "date": "2026-11-05",
    "close": 41574.72,
    "volumeShares": 14971065133,
-   "turnover": 987098883153
+   "turnover": 987098883153,
+   "open": 42666.13,
+   "high": 42873.81,
+   "low": 41513.57,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-11"
   },
   {
    "date": "2026-11-06",
    "close": 39701.64,
    "volumeShares": 19339729647,
-   "turnover": 1321071858650
+   "turnover": 1321071858650,
+   "open": 38915.76,
+   "high": 40435.83,
+   "low": 37837.05,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-11"
   },
   {
    "date": "2026-11-09",
    "close": 41661.7,
    "volumeShares": 12160730783,
-   "turnover": 877025617232
+   "turnover": 877025617232,
+   "open": 40347.28,
+   "high": 42349.36,
+   "low": 40347.28,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-11"
   },
   {
    "date": "2026-11-10",
    "close": 42711.92,
    "volumeShares": 12827159729,
-   "turnover": 1034012240502
+   "turnover": 1034012240502,
+   "open": 42130.33,
+   "high": 43135.92,
+   "low": 41930.03,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-11"
   },
   {
    "date": "2026-11-11",
    "close": 44257.15,
    "volumeShares": 11518562054,
-   "turnover": 876295459349
+   "turnover": 876295459349,
+   "open": 43135.76,
+   "high": 44257.15,
+   "low": 42708.05,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-11"
   },
   {
    "date": "2026-11-12",
    "close": 43091.87,
    "volumeShares": 13624025071,
-   "turnover": 1056842457091
+   "turnover": 1056842457091,
+   "open": 44180.46,
+   "high": 44525.24,
+   "low": 42943.5,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-11"
   },
   {
    "date": "2026-11-13",
    "close": 43675.12,
    "volumeShares": 12361786586,
-   "turnover": 951580008082
+   "turnover": 951580008082,
+   "open": 43719.75,
+   "high": 44489.48,
+   "low": 43534.12,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-11"
   },
   {
    "date": "2026-11-16",
    "close": 41040.08,
    "volumeShares": 14120171417,
-   "turnover": 903115129889
+   "turnover": 903115129889,
+   "open": 43512.42,
+   "high": 43512.42,
+   "low": 41040.08,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-11"
   },
   {
    "date": "2026-11-17",
    "close": 40092.11,
    "volumeShares": 14661802735,
-   "turnover": 1012867829864
+   "turnover": 1012867829864,
+   "open": 40546.64,
+   "high": 41533.84,
+   "low": 39786.45,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-11"
   },
   {
    "date": "2026-11-18",
    "close": 40194.91,
    "volumeShares": 13560477251,
-   "turnover": 1075174308798
+   "turnover": 1075174308798,
+   "open": 40720.09,
+   "high": 40938.2,
+   "low": 39260.99,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-11"
   },
   {
    "date": "2026-11-19",
    "close": 38426.89,
    "volumeShares": 15301049840,
-   "turnover": 942988976493
+   "turnover": 942988976493,
+   "open": 40145.73,
+   "high": 40315.53,
+   "low": 38259.7,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-11"
   },
   {
    "date": "2026-11-20",
    "close": 36033.29,
    "volumeShares": 17086212904,
-   "turnover": 935310420150
+   "turnover": 935310420150,
+   "open": 37646.13,
+   "high": 37646.13,
+   "low": 35738.68,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-11"
   },
   {
    "date": "2026-11-23",
    "close": 36811.89,
    "volumeShares": 15947613387,
-   "turnover": 1113743193221
+   "turnover": 1113743193221,
+   "open": 35899.48,
+   "high": 37108.2,
+   "low": 35442.41,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-11"
   },
   {
    "date": "2026-11-24",
    "close": 40122.35,
    "volumeShares": 13198964496,
-   "turnover": 432559877529
+   "turnover": 432559877529,
+   "open": 39148.91,
+   "high": 40180.38,
+   "low": 39148.91,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-11"
   },
   {
    "date": "2026-11-25",
    "close": 38195.43,
    "volumeShares": 17132020810,
-   "turnover": 1229761968894
+   "turnover": 1229761968894,
+   "open": 39983.91,
+   "high": 39983.91,
+   "low": 36681.9,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-11"
   },
   {
    "date": "2026-11-26",
    "close": 39151.81,
    "volumeShares": 11760283963,
-   "turnover": 845336632675
+   "turnover": 845336632675,
+   "open": 38435.99,
+   "high": 39459.95,
+   "low": 38435.99,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-11"
   },
   {
    "date": "2026-11-27",
    "close": 39308.08,
    "volumeShares": 8674737476,
-   "turnover": 694660790531
+   "turnover": 694660790531,
+   "open": 39168.57,
+   "high": 39495.41,
+   "low": 38890.53,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-11"
   },
   {
    "date": "2026-11-30",
    "close": 41119.55,
    "volumeShares": 12258192143,
-   "turnover": 1044432522234
+   "turnover": 1044432522234,
+   "open": 39904.07,
+   "high": 41208.27,
+   "low": 39904.07,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-11"
   },
   {
    "date": "2026-12-01",
    "close": 41540.04,
    "volumeShares": 12604360605,
-   "turnover": 1042833122430
+   "turnover": 1042833122430,
+   "open": 41118.57,
+   "high": 42291.2,
+   "low": 41118.57,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-12"
   },
   {
    "date": "2026-12-02",
    "close": 41252.01,
    "volumeShares": 12388029881,
-   "turnover": 1022452984539
+   "turnover": 1022452984539,
+   "open": 42262.38,
+   "high": 42655.36,
+   "low": 40884.15,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-12"
   },
   {
    "date": "2026-12-03",
    "close": 42043.09,
    "volumeShares": 10118164570,
-   "turnover": 783412230305
+   "turnover": 783412230305,
+   "open": 41212.15,
+   "high": 42212.98,
+   "low": 41034.21,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-12"
   },
   {
    "date": "2026-12-04",
    "close": 40963.46,
    "volumeShares": 10774189769,
-   "turnover": 883371748830
+   "turnover": 883371748830,
+   "open": 42348.64,
+   "high": 42466.63,
+   "low": 40937.9,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-12"
   },
   {
    "date": "2026-12-07",
    "close": 38886.28,
    "volumeShares": 11237020272,
-   "turnover": 691408209105
+   "turnover": 691408209105,
+   "open": 40456.67,
+   "high": 40456.67,
+   "low": 38886.28,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-12"
   },
   {
    "date": "2026-12-08",
    "close": 38976.81,
    "volumeShares": 8514500954,
-   "turnover": 629935291773
+   "turnover": 629935291773,
+   "open": 38663.35,
+   "high": 39253.95,
+   "low": 38243.98,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-12"
   },
   {
    "date": "2026-12-09",
    "close": 38633.29,
    "volumeShares": 7971122218,
-   "turnover": 566731023392
+   "turnover": 566731023392,
+   "open": 38756.66,
+   "high": 38967.33,
+   "low": 38323.2,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-12"
   },
   {
    "date": "2026-12-10",
    "close": 38880.12,
    "volumeShares": 8016369908,
-   "turnover": 606374928547
+   "turnover": 606374928547,
+   "open": 39108.59,
+   "high": 39600.83,
+   "low": 38738.29,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-12"
   },
   {
    "date": "2026-12-11",
    "close": 36814.39,
    "volumeShares": 11750564814,
-   "turnover": 619678527784
+   "turnover": 619678527784,
+   "open": 37758.85,
+   "high": 37758.85,
+   "low": 36743.82,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-12"
   },
   {
    "date": "2026-12-14",
    "close": 37028.17,
    "volumeShares": 8860997316,
-   "turnover": 639077314929
+   "turnover": 639077314929,
+   "open": 37321.96,
+   "high": 37811.58,
+   "low": 36908.37,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-12"
   },
   {
    "date": "2026-12-15",
    "close": 36102.06,
    "volumeShares": 9531846684,
-   "turnover": 628025862366
+   "turnover": 628025862366,
+   "open": 36560.97,
+   "high": 36694.53,
+   "low": 35980.87,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-12"
   },
   {
    "date": "2026-12-16",
    "close": 36866.52,
    "volumeShares": 14726584662,
-   "turnover": 895544782252
+   "turnover": 895544782252,
+   "open": 35875.92,
+   "high": 36947.41,
+   "low": 34847.88,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-12"
   },
   {
    "date": "2026-12-17",
    "close": 38267.23,
    "volumeShares": 10547114614,
-   "turnover": 764865442642
+   "turnover": 764865442642,
+   "open": 37487.85,
+   "high": 38411.45,
+   "low": 37487.85,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-12"
   },
   {
    "date": "2026-12-18",
    "close": 38437.38,
    "volumeShares": 12910292120,
-   "turnover": 1059704025774
+   "turnover": 1059704025774,
+   "open": 39030.44,
+   "high": 39409.04,
+   "low": 38131.29,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-12"
   }
  ],
  "TPEX": [
@@ -33306,8 +34238,8 @@ window.DATA = {
    {
     "date": "2026-11-11",
     "balance": 171802429000,
-    "final": false,
-    "source": "TPEX_tpex_new_20261111.json：融資金(仟元)／資餘額"
+    "final": true,
+    "source": "TPEX_tpex_new_20261112.json：融資金(仟元)／資餘額（隔日報表的前日餘額）"
    },
    {
     "date": "2026-11-12",
