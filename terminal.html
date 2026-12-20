@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>台股終端機</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --bg:#000; --amber:#ffb000; --dim:#a86f00; --faint:#4a3200;
+    --up:#ff3b3b; --down:#22d34a; --line:#2a1d00;
+    --mono:"SF Mono","Menlo","Consolas","Noto Sans Mono CJK TC","PingFang TC",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--amber);font-family:var(--mono);font-size:14px}
+  body{display:flex;flex-direction:column;overflow:hidden}
+  .up{color:var(--up)} .down{color:var(--down)} .dim{color:var(--dim)}
+
+  /* 指令列 */
+  #bar{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--faint);background:#0a0700}
+  #bar .tag{background:var(--amber);color:#000;padding:1px 8px;font-weight:700;letter-spacing:.05em}
+  #bar .prompt{color:var(--dim)}
+  #bar .lbl{font-weight:700;font-size:15px}
+  #day{width:12ch;background:#000;border:1px solid var(--dim);outline:0;color:var(--amber);font:inherit;font-size:15px;padding:2px 6px;caret-color:var(--amber)}
+  #day:focus{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+  #bar .hint{flex:1;color:var(--dim);font-size:12px}
+  #clock{color:var(--dim)} #upd{font-size:12px}
+  #msg{padding:4px 14px;min-height:24px;border-bottom:1px solid var(--line);color:var(--dim)}
+  #msg.err{color:var(--up)}
+
+  /* 主畫面 */
+  #screen{flex:1;overflow:auto;padding:12px 14px 20px}
+  .mkt{margin-bottom:22px}
+  .mkt-head{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:baseline;border-bottom:1px solid var(--faint);padding-bottom:4px;margin-bottom:10px}
+  .mkt-head .name{background:var(--amber);color:#000;padding:0 8px;font-weight:700}
+  .mkt-head .big{font-size:18px;font-weight:700}
+  .sec{margin:0 0 14px}
+  .sec h3{margin:0 0 4px;font-size:14px;font-weight:700}
+  table{border-collapse:collapse;min-width:640px}
+  th,td{padding:3px 14px 3px 0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--dim);font-weight:400;border-bottom:1px solid var(--line)}
+  tr.sel td{background:#1a1200}
+  .foot{color:var(--dim);font-size:12px;line-height:1.7;border-top:1px solid var(--line);padding-top:8px}
+  pre.help{margin:0;line-height:1.7}
+
+  /* 跑馬燈 */
+  #ticker{border-top:1px solid var(--faint);background:#0a0700;overflow:hidden;white-space:nowrap;height:30px;display:flex;align-items:center}
+  #ticker .label{flex:none;background:var(--amber);color:#000;padding:0 8px;margin:0 10px 0 0;font-weight:700;height:100%;display:flex;align-items:center;z-index:1}
+  #ticker .viewport{overflow:hidden;flex:1}
+  #ticker .track{display:inline-block;animation:scroll 90s linear infinite}
+  #ticker:hover .track{animation-play-state:paused}
+  #ticker .item{margin-right:34px}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+<div id="bar">
+  <span class="tag">TWSE</span>
+  <span class="lbl">交易日:</span>
+  <input id="day" autocomplete="off" spellcheck="false" autofocus maxlength="10" placeholder="2026.12.15">
+  <span class="hint">改日期後按 Enter｜↑ ↓ 前後一個交易日</span>
+  <span id="upd" class="dim"></span>
+  <span id="clock"></span>
+</div>
+<div id="msg"></div>
+<div id="screen"></div>
+<div id="ticker"><span class="label">成交值前 20</span><div class="viewport"><div class="track" id="track"></div></div></div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+"use strict";
+const $ = s => document.querySelector(s);
+const screen = $("#screen"), msg = $("#msg"), day = $("#day");
+const DASH = "—";
+const ROWS = 5;   // 顯示到指定日為止的 5 個交易日
+
+function say(t, err){ msg.textContent = t; msg.className = err ? "err" : ""; }
+
+if (!window.DATA){
+  screen.innerHTML = '<div class="up">讀不到 data.js。請把 terminal.html 和 data.js 放在同一個資料夾再開啟。</div>';
+  return;
+}
+const D = window.DATA;
+const VERSION = (D.meta||{}).version || null;
+const UPDATED = (D.meta||{}).updatedAt || (D.meta||{}).fetchedAt || null;
+const stamp = t => t ? t.slice(0,16).replace("T"," ") : DASH;
+
+/* ---------- 格式 ---------- */
+const fmt = (v, d=2) => (v==null || !isFinite(v)) ? DASH :
+  v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct = v => (v==null || !isFinite(v)) ? DASH : (v>0?"+":"") + (v*100).toFixed(2) + "%";
+const cls = v => (v==null || !isFinite(v) || v===0) ? "" : (v>0 ? "up" : "down");
+const md  = iso => iso.slice(5).replace("-","/");
+const dot = iso => iso.replace(/-/g,".");
+
+/* ---------- 指標（EMA 以前 N 日簡單平均起算；RSI 用 Wilder 平滑）---------- */
+function ema(v, n){
+  const out = Array(v.length).fill(null), k = 2/(n+1);
+  if (v.length < n) return out;
+  let e = v.slice(0,n).reduce((a,b)=>a+b,0)/n; out[n-1] = e;
+  for (let i=n;i<v.length;i++){ e = v[i]*k + e*(1-k); out[i] = e; }
+  return out;
+}
+function rsi(v, n){
+  const out = Array(v.length).fill(null);
+  if (v.length <= n) return out;
+  let ag=0, al=0;
+  for (let i=1;i<=n;i++){ const d=v[i]-v[i-1]; if(d>0) ag+=d; else al-=d; }
+  ag/=n; al/=n; out[n] = al===0 ? 100 : 100 - 100/(1+ag/al);
+  for (let i=n+1;i<v.length;i++){
+    const d=v[i]-v[i-1];
+    ag=(ag*(n-1)+Math.max(d,0))/n; al=(al*(n-1)+Math.max(-d,0))/n;
+    out[i] = al===0 ? 100 : 100 - 100/(1+ag/al);
+  }
+  return out;
+}
+
+/* ---------- 整理兩個市場 ---------- */
+function build(rows, volToShares, turnoverToYuan){
+  rows = (rows||[]).filter(r => r && r.date && r.close!=null).sort((a,b)=>a.date<b.date?-1:1);
+  const c = rows.map(r=>r.close);
+  const e10=ema(c,10), e20=ema(c,20), e60=ema(c,60), r10=rsi(c,10), r20=rsi(c,20);
+  return rows.map((r,i)=>{
+    const prev = rows[i-1];
+    const shares = r._vol==null ? null : volToShares(r._vol);
+    const pShares = prev && prev._vol!=null ? volToShares(prev._vol) : null;
+    return {
+      date:r.date, close:r.close,
+      chgPt: prev ? r.close - prev.close : null,
+      chg:   prev ? r.close/prev.close - 1 : null,
+      e10:e10[i], e20:e20[i], e60:e60[i], r10:r10[i], r20:r20[i],
+      volYi: shares==null ? null : shares/1e8,                 // 億股
+      volChg: (shares!=null && pShares) ? shares/pShares - 1 : null,
+      turnYi: r.turnover==null ? null : turnoverToYuan(r.turnover)/1e8, // 億元
+      margin: null, marginChg: null                            // data.js 沒有融資資料
+    };
+  });
+}
+const MKT = [
+  { key:"TAIEX", name:"加權指數", rows: build((D.TAIEX||[]).map(r=>({...r,_vol:r.volumeShares})), v=>v, v=>v) },
+  { key:"TPEX",  name:"櫃買指數", rows: build((D.TPEX ||[]).map(r=>({...r,_vol:r.volume})),       v=>v*1000, v=>v*1000) },
+];
+/* 融資：DATA.MARGIN（fetch_margin.py 產生），單位元 → 億元；沒有就留空 */
+const HAS_MARGIN = !!(D.MARGIN && ((D.MARGIN.TAIEX||[]).length || (D.MARGIN.TPEX||[]).length));
+MKT.forEach(m=>{
+  const src = ((D.MARGIN||{})[m.key]||[]).filter(r=>r.balance!=null);
+  const mm = new Map(src.map(r=>[r.date, r.balance]));
+  const fin = new Map(src.map(r=>[r.date, r.final!==false]));
+  m.rows.forEach((r,i)=>{
+    const b = mm.get(r.date), pb = i>0 ? mm.get(m.rows[i-1].date) : undefined;
+    r.margin = b==null ? null : b/1e8;
+    r.marginFinal = fin.get(r.date);
+    r.marginChg = (b!=null && pb) ? b/pb - 1 : null;
+  });
+  const ds = [...mm.keys()].sort();
+  m.marginRange = ds.length ? `${ds[0]}～${ds[ds.length-1]}` : null;
+});
+const allDates = [...new Set(MKT.flatMap(m=>m.rows.map(r=>r.date)))].sort();
+const latest = allDates[allDates.length-1];
+
+/* ---------- 畫面 ---------- */
+function td(v, c=""){ return `<td class="${c}">${v}</td>`; }
+
+function renderMarket(m, target){
+  const idx = m.rows.findIndex(r=>r.date===target);
+  if (idx < 0) return `<div class="mkt"><div class="mkt-head"><span class="name">${m.name}</span><span class="dim">${dot(target)} 無資料</span></div></div>`;
+  const win = m.rows.slice(Math.max(0, idx-ROWS+1), idx+1);
+  const t = m.rows[idx];
+  const head = `<div class="mkt-head">
+      <span class="name">${m.name}</span>
+      <span class="big ${cls(t.chgPt)}">${fmt(t.close)}</span>
+      <span class="${cls(t.chgPt)}">${t.chgPt==null?DASH:(t.chgPt>0?"▲":t.chgPt<0?"▼":"")+fmt(Math.abs(t.chgPt))} (${pct(t.chg)})</span>
+      <span class="dim">成交量 ${fmt(t.volYi)} 億股</span>
+      <span class="dim">成交值 ${fmt(t.turnYi)} 億元</span>
+    </div>`;
+  const tech = win.map(r=>`<tr class="${r.date===target?"sel":""}">`+
+      td(md(r.date))+td(fmt(r.close), cls(r.chg))+td(fmt(r.e10))+td(fmt(r.e20))+td(fmt(r.e60))+td(fmt(r.r10))+td(fmt(r.r20))+"</tr>").join("");
+  const vol = win.map(r=>`<tr class="${r.date===target?"sel":""}">`+
+      td(md(r.date))+td(fmt(r.margin)+(r.margin!=null && r.marginFinal===false ? "*" : ""))+td(pct(r.marginChg),cls(r.marginChg))+td(pct(r.chg),cls(r.chg))+td(fmt(r.volYi))+td(pct(r.volChg),cls(r.volChg))+"</tr>").join("");
+  return `<div class="mkt">${head}
+    <div class="sec"><h3>1. ${m.name === "加權指數" ? "大盤" : "櫃買"}技術指標</h3>
+      <table><tr><th>日期</th><th>收盤指數</th><th>EMA10</th><th>EMA20</th><th>EMA60</th><th>RSI10</th><th>RSI20</th></tr>${tech}</table></div>
+    <div class="sec"><h3>2. 融資與成交量</h3>
+      <table><tr><th>日期</th><th>融資餘額（億元）</th><th>融資日變動</th><th>指數日漲跌</th><th>成交量（億股）</th><th>成交量日變動</th></tr>${vol}</table></div>
+  </div>`;
+}
+
+function showDay(target, note){
+  screen.innerHTML =
+    MKT.map(m=>renderMarket(m, target)).join("") +
+    `<div class="foot">
+      資料日 ${dot(target)}｜來源：data.js（證交所 FMTQIK、櫃買中心每日成交量值指數），最後更新 ${stamp(UPDATED)}<br>
+      EMA 以前 N 日簡單平均起算、RSI 用 Wilder 平滑；資料自 ${dot(allDates[0])} 起，前期資料不足的欄位顯示「${DASH}」，EMA60 與更長歷史算出的值可能略有差距。<br>
+      ${HAS_MARGIN
+        ? `融資餘額：證交所信用交易統計（上市）、櫃買中心融資融券餘額（上櫃）的「融資金額」今日餘額；只抓最近 3 個月（上市 ${MKT[0].marginRange ? MKT[0].marginRange.replace(/-/g,".") : "無"}、上櫃 ${MKT[1].marginRange ? MKT[1].marginRange.replace(/-/g,".") : "無"}），範圍外或抓不到的日子留空。`
+        : `融資欄位：data.js 尚未包含融資餘額資料（執行 fetch_margin.py 後會顯示），故留空。`}
+      ${HAS_MARGIN ? "標「*」的融資餘額是當晚公布的初步值（今日餘額），隔一個交易日會自動換成正式數字（隔日報表的前日餘額）。" : ""}
+      櫃買成交量由「成交張數」× 1,000 股換算。<br>
+      本畫面僅呈現歷史資料與計算結果，不構成任何投資建議。
+    </div>`;
+  say(note || `顯示 ${dot(target)}`);
+}
+
+/* ---------- 交易日欄位 ---------- */
+let current = latest;
+function parseDate(s){
+  const m = s.trim().match(/^(?:(\d{4})[.\-\/])?(\d{1,2})[.\-\/](\d{1,2})$/);
+  if (!m) return null;
+  const y = m[1] || current.slice(0,4);
+  return `${y}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}`;
+}
+function show(iso, note){
+  current = iso;
+  try { history.replaceState(null, "", iso===latest ? location.pathname : "#"+iso); } catch(e){}
+  day.value = dot(iso);
+  showDay(iso, note);
+}
+function apply(){
+  const v = day.value;
+  if (!v.trim()){ day.value = dot(current); return; }
+  const iso = parseDate(v);
+  if (!iso){ say(`看不懂日期「${v}」，格式例如 2026.12.15`, true); day.select(); return; }
+  if (iso < allDates[0] || iso > latest){
+    say(`${dot(iso)} 不在資料範圍內（${dot(allDates[0])} ～ ${dot(latest)}）`, true); day.select(); return;
+  }
+  if (allDates.includes(iso)) { show(iso); return; }
+  const prev = allDates.filter(d=>d<iso).pop();
+  show(prev, `${dot(iso)} 不是交易日，顯示前一個交易日 ${dot(prev)}`);
+}
+function step(n){
+  const i = allDates.indexOf(current) + n;
+  if (i<0 || i>=allDates.length){ say(n<0 ? "已經是最早的交易日" : "已經是最新的交易日", true); return; }
+  show(allDates[i]);
+}
+day.addEventListener("keydown", e=>{
+  if (e.key==="Enter"){ apply(); day.select(); }
+  else if (e.key==="ArrowUp"){ e.preventDefault(); step(-1); day.select(); }
+  else if (e.key==="ArrowDown"){ e.preventDefault(); step(1); day.select(); }
+  else if (e.key==="Escape"){ day.value = dot(current); day.select(); }
+});
+day.addEventListener("focus", ()=>day.select());
+document.addEventListener("keydown", e=>{ if (document.activeElement!==day && /^[0-9.\-\/]$/.test(e.key) && !e.metaKey && !e.ctrlKey){ day.value=""; day.focus(); } });
+
+/* ---------- 跑馬燈：STOCK_DAY_ALL 成交值前 20 ---------- */
+(function ticker(){
+  const rows = (D.STOCK_DAY_ALL||[]).filter(r=>r && r.TradeValue!=null)
+    .sort((a,b)=>b.TradeValue-a.TradeValue).slice(0,20);
+  const track = $("#track");
+  if (!rows.length){ track.textContent = "data.js 沒有 STOCK_DAY_ALL 資料"; track.style.animation="none"; return; }
+  const raw = String(rows[0].Date||"");
+  const dlabel = raw.length===7 ? `${+raw.slice(0,3)+1911}.${raw.slice(3,5)}.${raw.slice(5)}` : raw;
+  $("#ticker .label").textContent = `成交值前 20｜${dlabel}`;
+  const html = rows.map((r,i)=>{
+    const c = r.Change, prev = (r.ClosingPrice!=null && c!=null) ? r.ClosingPrice - c : null;
+    const p = (prev && c!=null) ? c/prev : null;
+    return `<span class="item">${i+1}. ${r.Code} ${r.Name} <span class="${cls(c)}">${fmt(r.ClosingPrice)} ${c==null?DASH:(c>0?"▲":c<0?"▼":"")+fmt(Math.abs(c))} ${pct(p)}</span> <span class="dim">${fmt(r.TradeValue/1e8)}億</span></span>`;
+  }).join("");
+  track.innerHTML = html + html;   // 複製一份做無縫循環
+})();
+
+/* ---------- 時鐘 ---------- */
+function tick(){ const n=new Date(); $("#clock").textContent = n.toLocaleString("zh-TW",{hour12:false}); }
+tick(); setInterval(tick, 1000);
+
+$("#upd").textContent = `資料更新 ${stamp(UPDATED)}`;
+const fromHash = decodeURIComponent(location.hash.slice(1));
+if (allDates.includes(fromHash)) show(fromHash, `已重新載入資料，仍顯示你選的 ${dot(fromHash)}（最新交易日 ${dot(latest)}）`);
+else show(latest, `已載入 ${dot(allDates[0])} ～ ${dot(latest)}，共 ${allDates.length} 個交易日`);
+
+/* ---------- 自動更新：每 5 分鐘重新讀一次 data.js，內容有變就重新整理畫面 ---------- */
+setInterval(()=>{
+  const sc = document.createElement("script");
+  sc.src = "data.js?t=" + Date.now();
+  sc.onload = ()=>{
+    const v = window.DATA && window.DATA.meta && window.DATA.meta.version;
+    sc.remove();
+    if (v && v !== VERSION) location.reload();
+    else window.DATA = D;
+  };
+  sc.onerror = ()=>{ sc.remove(); window.DATA = D; };
+  document.head.appendChild(sc);
+}, 5*60*1000);
+day.focus(); day.select();
+})();
+</script>
+</body>
+</html>
