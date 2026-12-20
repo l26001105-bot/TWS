@@ -183,6 +183,7 @@ MKT.forEach(m=>{
     r.margin = b==null ? null : b/1e8;
     r.marginFinal = fin.get(r.date);
     r.marginChg = (b!=null && pb) ? b/pb - 1 : null;
+    r.marginDiff = (b!=null && pb!=null) ? (b - pb)/1e8 : null;   // 和前一個交易日的差額（億元）
   });
   const ds = [...mm.keys()].sort();
   m.marginRange = ds.length ? `${ds[0]}～${ds[ds.length-1]}` : null;
@@ -208,12 +209,12 @@ function renderMarket(m, target){
   const tech = win.map(r=>`<tr class="${r.date===target?"sel":""}">`+
       td(md(r.date))+td(fmt(r.close), cls(r.chg))+td(fmt(r.e10))+td(fmt(r.e20))+td(fmt(r.e60))+td(fmt(r.r10))+td(fmt(r.r20))+"</tr>").join("");
   const vol = win.map(r=>`<tr class="${r.date===target?"sel":""}">`+
-      td(md(r.date))+td(fmt(r.margin)+(r.margin!=null && r.marginFinal===false ? "*" : ""))+td(pct(r.marginChg),cls(r.marginChg))+td(pct(r.chg),cls(r.chg))+td(fmt(r.volYi))+td(pct(r.volChg),cls(r.volChg))+"</tr>").join("");
+      td(md(r.date))+td(fmt(r.margin)+(r.margin!=null && r.marginFinal===false ? "*" : ""))+td(r.marginDiff==null ? DASH : (r.marginDiff>0?"+":"")+fmt(r.marginDiff), cls(r.marginDiff))+td(pct(r.marginChg),cls(r.marginChg))+td(pct(r.chg),cls(r.chg))+td(fmt(r.volYi))+td(pct(r.volChg),cls(r.volChg))+"</tr>").join("");
   return `<div class="mkt">${head}
     <div class="sec"><h3>1. ${m.name === "加權指數" ? "大盤" : "櫃買"}技術指標</h3>
       <table><tr><th>日期</th><th>收盤指數</th><th>EMA10</th><th>EMA20</th><th>EMA60</th><th>RSI10</th><th>RSI20</th></tr>${tech}</table></div>
     <div class="sec"><h3>2. 融資與成交量</h3>
-      <table><tr><th>日期</th><th>融資餘額（億元）</th><th>融資日變動</th><th>指數日漲跌</th><th>成交量（億股）</th><th>成交量日變動</th></tr>${vol}</table></div>
+      <table><tr><th>日期</th><th>融資餘額（億元）</th><th>融資增減（億元）</th><th>融資日變動</th><th>指數日漲跌</th><th>成交量（億股）</th><th>成交量日變動</th></tr>${vol}</table></div>
   </div>`;
 }
 
@@ -371,6 +372,8 @@ function rules(r){
     { label:"融資日跌幅 > 指數日跌幅（接近底部）", ok: has(r.marginChg) && has(r.chg),
       hit: has(r.marginChg) && has(r.chg) && r.marginChg < 0 && -r.marginChg > -r.chg,
       val:`融資 ${p2(r.marginChg)}　指數 ${p2(r.chg)}` + (r.marginFinal===false ? "（融資為初步值）" : "") },
+    { label:"成交量日變動 > 50%（可能轉折）", ok: has(r.volChg), hit: has(r.volChg) && r.volChg > 0.5,
+      val:`成交量 ${fmt(r.volYi)} 億股　日變動 ${p2(r.volChg)}` },
   ];
 }
 function alertsHTML(target){
@@ -391,7 +394,7 @@ function alertsHTML(target){
     <div class="panel-head"><span class="ptitle">自訂條件提示</span></div>
     ${blocks}
     <div class="dim small">▶ 表示當日符合條件；· 表示未符合；? 表示資料不足（EMA60 需 60 個交易日、融資只有最近 3 個月）。
-    融資兩條的判斷方式：「增幅 > 漲幅」= 融資日變動為正且大於指數日漲跌；「跌幅 > 跌幅」= 融資日變動為負且跌幅大於指數跌幅（指數上漲時視為指數跌幅為負）。
+    成交量那條是和前一個交易日相比增加超過 50%（減少不算）。融資兩條的判斷方式：「增幅 > 漲幅」= 融資日變動為正且大於指數日漲跌；「跌幅 > 跌幅」= 融資日變動為負且跌幅大於指數跌幅（指數上漲時視為指數跌幅為負）。
     以上文字依你設定的條件機械式比對產生，不是投資建議。</div>
   </div>`;
 }
