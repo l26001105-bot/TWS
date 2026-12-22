@@ -13,19 +13,19 @@ window.DATA = {
   "notes": [
    "TPEX.volume 由 raw/TPEX_new_*.json 的「成交張數」欄補入（1 張 = 1,000 股）"
   ],
-  "updatedAt": "2026-12-22T05:53:36+0800",
+  "updatedAt": "2026-12-22T21:40:52+0800",
   "lastRun": {
-   "at": "2026-12-22T05:53:36+0800",
+   "at": "2026-12-22T21:40:52+0800",
    "errors": [],
    "notes": [
     "STOCK_DAY_ALL 1405 筆",
     "MI_INDEX 270 筆",
     "BWIBBU_ALL 1091 筆",
     "t187ap04_L 111 筆",
-    "開高低 加權 234/234 天、櫃買 234/234 天"
+    "開高低 加權 235/235 天、櫃買 235/235 天"
    ]
   },
-  "version": "c4c028e837a3"
+  "version": "73fd4d0bdd90"
  },
  "STOCK_DAY_ALL": [
   {
@@ -33019,6 +33019,16 @@ window.DATA = {
    "high": 39621.2,
    "low": 38759.42,
    "ohlcSource": "證交所 MI_5MINS_HIST 2026-12"
+  },
+  {
+   "date": "2026-12-22",
+   "close": 38667.49,
+   "volumeShares": 9861485569,
+   "turnover": 731393447275,
+   "open": 39224.14,
+   "high": 39538.62,
+   "low": 38549.58,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-12"
   }
  ],
  "TPEX": [
@@ -35829,16 +35839,22 @@ window.DATA = {
    "high": 305.23,
    "low": 301.37,
    "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-12"
+  },
+  {
+   "date": "2026-12-22",
+   "close": 304.01,
+   "volume": 823167,
+   "volumeUnit": "成交張數",
+   "turnover": 195828119,
+   "turnoverUnit": "金額（仟元）",
+   "open": 304.61,
+   "high": 312.85,
+   "low": 301.82,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-12"
   }
  ],
  "MARGIN": {
   "TAIEX": [
-   {
-    "date": "2026-09-22",
-    "balance": 604861415000,
-    "final": true,
-    "source": "TAIEX_twse_20260923.json：融資金額(仟元)／今日餘額（隔日報表的前日餘額）"
-   },
    {
     "date": "2026-09-23",
     "balance": 606367833000,
@@ -36190,17 +36206,17 @@ window.DATA = {
    {
     "date": "2026-12-21",
     "balance": 424005710000,
+    "final": true,
+    "source": "TAIEX_twse_20261222.json：融資金額(仟元)／今日餘額（隔日報表的前日餘額）"
+   },
+   {
+    "date": "2026-12-22",
+    "balance": 424333126000,
     "final": false,
-    "source": "TAIEX_twse_20261221.json：融資金額(仟元)／今日餘額"
+    "source": "TAIEX_twse_20261222.json：融資金額(仟元)／今日餘額"
    }
   ],
   "TPEX": [
-   {
-    "date": "2026-09-22",
-    "balance": 208524048000,
-    "final": true,
-    "source": "TPEX_tpex_new_20260923.json：融資金(仟元)／資餘額（隔日報表的前日餘額）"
-   },
    {
     "date": "2026-09-23",
     "balance": 210851410000,
@@ -36552,8 +36568,14 @@ window.DATA = {
    {
     "date": "2026-12-21",
     "balance": 131503682000,
+    "final": true,
+    "source": "TPEX_tpex_new_20261222.json：融資金(仟元)／資餘額（隔日報表的前日餘額）"
+   },
+   {
+    "date": "2026-12-22",
+    "balance": 132259517000,
     "final": false,
-    "source": "TPEX_tpex_new_20261221.json：融資金(仟元)／資餘額"
+    "source": "TPEX_tpex_new_20261222.json：融資金(仟元)／資餘額"
    }
   ],
   "fetchedAt": "2026-12-16T21:50:33+0800",
