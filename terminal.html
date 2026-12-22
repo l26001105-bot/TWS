@@ -38,9 +38,29 @@
 
   /* 主畫面 */
   #screen{flex:1;overflow:auto;padding:12px 14px 20px;display:grid;grid-template-columns:minmax(0,680px) minmax(460px,1fr);gap:18px;align-items:start}
-  #main{min-width:0;overflow-x:auto}
+  #main{min-width:0}
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
   #side{min-width:0;display:flex;flex-direction:column;gap:14px;position:sticky;top:0}
-  @media (max-width:1180px){ #screen{grid-template-columns:minmax(0,1fr)} #side{position:static} }
+  @media (max-width:1180px){ #screen{display:block} #side{position:static;margin-top:6px} }
+  /* ---------- 手機 ---------- */
+  @media (max-width:700px){
+    html,body{font-size:13px}
+    #bar{padding:6px 10px;gap:6px}
+    #bar .hint{display:none}
+    #day{font-size:16px;width:12.5ch;padding:2px 4px}            /* 16px 以上 iPhone 點輸入框才不會自動放大 */
+    #upd,#clock{font-size:11px}
+    #msg{padding:3px 10px;font-size:12px}
+    #screen{padding:8px 10px 16px}
+    table{min-width:0}
+    th,td{padding:3px 9px 3px 0;font-size:12px}
+    .mkt-head{gap:2px 12px}
+    .mkt-head .big{font-size:16px}
+    .panel{padding:8px}
+    .arow{grid-template-columns:16px minmax(0,1fr);row-gap:1px}
+    #side .arow .aval{grid-column:2;text-align:left;font-size:11px}
+    #ticker .label{font-size:11px;padding:0 6px;margin-right:6px}
+    #ticker .item{margin-right:22px}
+  }
   .panel{border:1px solid var(--faint);padding:8px 10px;background:#050300}
   .panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px}
   .ptitle{background:var(--amber);color:#000;padding:0 8px;font-weight:700}
@@ -215,9 +235,9 @@ function renderMarket(m, target){
       td(md(r.date))+td(fmt(r.margin)+(r.margin!=null && r.marginFinal===false ? "*" : ""))+td(r.marginDiff==null ? DASH : (r.marginDiff>0?"+":"")+fmt(r.marginDiff), cls(r.marginDiff))+td(pct(r.marginChg),cls(r.marginChg))+td(pct(r.chg),cls(r.chg))+td(fmt(r.volYi))+td(pct(r.volChg),cls(r.volChg))+"</tr>").join("");
   return `<div class="mkt">${head}
     <div class="sec"><h3>1. ${m.name === "加權指數" ? "大盤" : "櫃買"}技術指標</h3>
-      <table><tr><th>日期</th><th>收盤指數</th><th>EMA10</th><th>EMA20</th><th>EMA60</th><th>RSI10</th><th>RSI20</th></tr>${tech}</table></div>
+      <div class="tw"><table><tr><th>日期</th><th>收盤指數</th><th>EMA10</th><th>EMA20</th><th>EMA60</th><th>RSI10</th><th>RSI20</th></tr>${tech}</table></div></div>
     <div class="sec"><h3>2. 融資與成交量</h3>
-      <table><tr><th>日期</th><th>融資餘額（億元）</th><th>融資增減（億元）</th><th>融資日變動</th><th>指數日漲跌</th><th>成交量（億股）</th><th>成交量日變動</th></tr>${vol}</table></div>
+      <div class="tw"><table><tr><th>日期</th><th>融資餘額（億元）</th><th>融資增減（億元）</th><th>融資日變動</th><th>指數日漲跌</th><th>成交量（億股）</th><th>成交量日變動</th></tr>${vol}</table></div></div>
   </div>`;
 }
 
