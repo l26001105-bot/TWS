@@ -97,7 +97,10 @@
 <div id="screen"><div id="main"></div><div id="side"></div></div>
 <div id="ticker"><span class="label">成交值前 20</span><div class="viewport"><div class="track" id="track"></div></div></div>
 
-<script src="data.js"></script>
+<script>
+  /* 每次都向伺服器拿最新的 data.js，不用瀏覽器快取的舊版（GitHub Pages 會快取 10 分鐘） */
+  document.write('<script src="data.js?t=' + Date.now() + '"><\/script>');
+</script>
 <script>
 (function(){
 "use strict";
