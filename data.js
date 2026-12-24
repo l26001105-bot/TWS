@@ -13,9 +13,9 @@ window.DATA = {
   "notes": [
    "TPEX.volume 由 raw/TPEX_new_*.json 的「成交張數」欄補入（1 張 = 1,000 股）"
   ],
-  "updatedAt": "2026-12-25T03:16:54+0800",
+  "updatedAt": "2026-12-25T03:42:38+0800",
   "lastRun": {
-   "at": "2026-12-25T03:16:54+0800",
+   "at": "2026-12-25T03:42:38+0800",
    "errors": [],
    "notes": [
     "STOCK_DAY_ALL 1406 筆",
