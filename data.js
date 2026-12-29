@@ -13,19 +13,19 @@ window.DATA = {
   "notes": [
    "TPEX.volume 由 raw/TPEX_new_*.json 的「成交張數」欄補入（1 張 = 1,000 股）"
   ],
-  "updatedAt": "2026-12-29T07:35:49+0800",
+  "updatedAt": "2026-12-29T20:51:28+0800",
   "lastRun": {
-   "at": "2026-12-29T07:35:49+0800",
+   "at": "2026-12-29T20:51:28+0800",
    "errors": [],
    "notes": [
     "STOCK_DAY_ALL 1406 筆",
     "MI_INDEX 270 筆",
     "BWIBBU_ALL 1091 筆",
     "t187ap04_L 169 筆",
-    "開高低 加權 238/238 天、櫃買 238/238 天"
+    "開高低 加權 239/239 天、櫃買 239/239 天"
    ]
   },
-  "version": "56b50a7607e7"
+  "version": "3620ebb58408"
  },
  "STOCK_DAY_ALL": [
   {
@@ -33710,6 +33710,16 @@ window.DATA = {
    "high": 38220.84,
    "low": 37208.29,
    "ohlcSource": "證交所 MI_5MINS_HIST 2026-12"
+  },
+  {
+   "date": "2026-12-29",
+   "close": 38774.44,
+   "volumeShares": 8125323168,
+   "turnover": 545197991871,
+   "open": 38230.33,
+   "high": 38928.34,
+   "low": 38116.57,
+   "ohlcSource": "證交所 MI_5MINS_HIST 2026-12"
   }
  ],
  "TPEX": [
@@ -36568,6 +36578,18 @@ window.DATA = {
    "high": 291.97,
    "low": 280.22,
    "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-12"
+  },
+  {
+   "date": "2026-12-29",
+   "close": 300.75,
+   "volume": 681435,
+   "volumeUnit": "成交張數",
+   "turnover": 138927166,
+   "turnoverUnit": "金額（仟元）",
+   "open": 289.79,
+   "high": 301.39,
+   "low": 289.79,
+   "ohlcSource": "櫃買中心 櫃買指數(月查詢) 2026-12"
   }
  ],
  "MARGIN": {
@@ -36935,8 +36957,14 @@ window.DATA = {
    {
     "date": "2026-12-28",
     "balance": 417733738000,
+    "final": true,
+    "source": "TAIEX_twse_20261229.json：融資金額(仟元)／今日餘額（隔日報表的前日餘額）"
+   },
+   {
+    "date": "2026-12-29",
+    "balance": 418522545000,
     "final": false,
-    "source": "TAIEX_twse_20261228.json：融資金額(仟元)／今日餘額"
+    "source": "TAIEX_twse_20261229.json：融資金額(仟元)／今日餘額"
    }
   ],
   "TPEX": [
@@ -37303,8 +37331,14 @@ window.DATA = {
    {
     "date": "2026-12-28",
     "balance": 131270085000,
+    "final": true,
+    "source": "TPEX_tpex_new_20261229.json：融資金(仟元)／資餘額（隔日報表的前日餘額）"
+   },
+   {
+    "date": "2026-12-29",
+    "balance": 131426817000,
     "final": false,
-    "source": "TPEX_tpex_new_20261228.json：融資金(仟元)／資餘額"
+    "source": "TPEX_tpex_new_20261229.json：融資金(仟元)／資餘額"
    }
   ],
   "fetchedAt": "2026-12-16T21:50:33+0800",
